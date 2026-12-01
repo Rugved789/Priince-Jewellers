@@ -1974,7 +1974,7 @@ function ImportedNav({ onCloseMenu }: { onCloseMenu: () => void }) {
         <div className={"\x63ontainer"}>
           <ul className={"nav firstlevel-menu"} role="menu">
             <li className={"nav-item dropdown firstlevel-menu-item megamenu-item"} role="presentation">
-              <a aria-expanded="false" aria-haspopup="true" className={"nav-link dropdown-toggle"} data-toggle="dropdown" href={menuUrl("All Jewellery")} id="tq-jewellery" role="button" tabIndex={0} target="">{"\n                                        "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail \x6dr-2"} alt="" height="30" width="30" />
+              <a aria-expanded="false" aria-haspopup="true" className={"nav-link dropdown-toggle"} data-toggle="dropdown" href={menuUrl("All Jewellery")} id="tq-jewellery" role="button" tabIndex={0} target="">{"\n                                        "}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={"category-thumbnail \x6dr-2"} width="20" height="20"><path d="M4 5c2.2 5.2 5 8 8 8s5.8-2.8 8-8" /><circle cx="12" cy="13.2" r="1" /><path d="M12 14.2c-1.8 1.9-2.8 3.3-2.8 4.6a2.8 2.8 0 0 0 5.6 0c0-1.3-1-2.7-2.8-4.6Z" /><path d="M12 16.5v2" /></svg>
                 All Jewellery</a>
               <ul className={"secondlevel-menu"} role="menu" aria-hidden="true" aria-label="tq-jewellery" style={{ left: "-100.5px" }}>
                 <li className={"dropdown-item dropdown \x70y-c-1 secondlevel-menu-item   0 show"} role="presentation">
@@ -2225,7 +2225,7 @@ function ImportedNav({ onCloseMenu }: { onCloseMenu: () => void }) {
               </ul>
             </li>
             <li className={"nav-item dropdown firstlevel-menu-item megamenu-item"} role="presentation">
-              <a aria-expanded="false" aria-haspopup="true" className={"nav-link dropdown-toggle"} data-toggle="dropdown" href={menuUrl("Gold")} id="tq-gold" role="button" tabIndex={0} target="">{"\n                                        "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail \x6dr-2"} alt="" height="30" width="30" />
+              <a aria-expanded="false" aria-haspopup="true" className={"nav-link dropdown-toggle"} data-toggle="dropdown" href={menuUrl("Gold")} id="tq-gold" role="button" tabIndex={0} target="">{"\n                                        "}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={"category-thumbnail \x6dr-2"} width="20" height="20"><path d="M3 19.5l1.8-5h14.4l1.8 5H3Z" /><path d="M5.5 16.5h13" /><path d="M6.8 14.5l1.7-5h7l1.7 5H6.8Z" /><path d="M9.2 11.5h5.6" /><path d="M19 4v3M17.5 5.5h3" /></svg>
                 Gold</a>
               <ul className={"secondlevel-menu"} role="menu" aria-hidden="true" aria-label="tq-gold" style={{ left: "-263.391px", minHeight: "558.344px" }}>
                 <li className={"dropdown-item dropdown \x70y-c-1 secondlevel-menu-item   0 show"} role="presentation">
@@ -2606,7 +2606,7 @@ function ImportedNav({ onCloseMenu }: { onCloseMenu: () => void }) {
               </ul>
             </li>
             <li className={"nav-item dropdown firstlevel-menu-item megamenu-item"} role="presentation">
-              <a aria-expanded="false" aria-haspopup="true" className={"nav-link dropdown-toggle"} data-toggle="dropdown" href={menuUrl("Diamond")} id="tq-diamond" role="button" tabIndex={0} target="">{"\n                                        "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail \x6dr-2"} alt="" height="30" width="30" />
+              <a aria-expanded="false" aria-haspopup="true" className={"nav-link dropdown-toggle"} data-toggle="dropdown" href={menuUrl("Diamond")} id="tq-diamond" role="button" tabIndex={0} target="">{"\n                                        "}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={"category-thumbnail \x6dr-2"} width="20" height="20"><path d="M6 4h12l4 5.2L12 20.5 2 9.2 6 4Z" /><path d="M2 9.2h20" /><path d="M6 4l2.5 5.2L12 20.5l3.5-11.3L18 4" /><path d="M8.5 9.2L12 4l3.5 5.2" /></svg>
                 Diamond</a>
               <ul className={"secondlevel-menu"} role="menu" aria-hidden="true" aria-label="tq-diamond" style={{ left: "-368.047px", minHeight: "558.344px" }}>
                 <li className={"dropdown-item dropdown \x70y-c-1 secondlevel-menu-item   0 show"} role="presentation">
@@ -2851,7 +2851,7 @@ function ImportedNav({ onCloseMenu }: { onCloseMenu: () => void }) {
               </ul>
             </li>
             <li className={"nav-item dropdown firstlevel-menu-item megamenu-item"} role="presentation">
-              <a aria-expanded="false" aria-haspopup="true" className={"nav-link dropdown-toggle"} data-toggle="dropdown" href={menuUrl("Earrings")} id="tq-all-earrings" role="button" tabIndex={0} target="">{"\n                                        "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail \x6dr-2"} alt="" height="30" width="30" />
+              <a aria-expanded="false" aria-haspopup="true" className={"nav-link dropdown-toggle"} data-toggle="dropdown" href={menuUrl("Earrings")} id="tq-all-earrings" role="button" tabIndex={0} target="">{"\n                                        "}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={"category-thumbnail \x6dr-2"} width="20" height="20"><path d="M6.5 5.8a1.5 1.5 0 0 1 3 0c0 .9-.7 1.4-1.5 2" /><circle cx="8" cy="9" r="1.1" /><path d="M8 10.1c-1.8 2.2-2.7 4-2.7 5.6a2.7 2.7 0 0 0 5.4 0c0-1.6-.9-3.4-2.7-5.6Z" /><path d="M8 13.5v2.2" /><path d="M14.5 5.8a1.5 1.5 0 0 1 3 0c0 .9-.7 1.4-1.5 2" /><circle cx="16" cy="9" r="1.1" /><path d="M16 10.1c-1.8 2.2-2.7 4-2.7 5.6a2.7 2.7 0 0 0 5.4 0c0-1.6-.9-3.4-2.7-5.6Z" /><path d="M16 13.5v2.2" /></svg>
                 Earrings</a>
               <ul className={"secondlevel-menu"} role="menu" aria-hidden="true" aria-label="tq-all-earrings" style={{ left: "-503.578px", minHeight: "558.344px" }}>
                 <li className={"dropdown-item dropdown \x70y-c-1 secondlevel-menu-item   0 show"} role="presentation">
@@ -3134,7 +3134,7 @@ function ImportedNav({ onCloseMenu }: { onCloseMenu: () => void }) {
               </ul>
             </li>
             <li className={"nav-item dropdown firstlevel-menu-item megamenu-item"} role="presentation">
-              <a aria-expanded="false" aria-haspopup="true" className={"nav-link dropdown-toggle"} data-toggle="dropdown" href={menuUrl("Daily Wear")} id="tq-dailywear" role="button" tabIndex={0} target="">{"\n                                        "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail \x6dr-2"} alt="" height="30" width="30" />
+              <a aria-expanded="false" aria-haspopup="true" className={"nav-link dropdown-toggle"} data-toggle="dropdown" href={menuUrl("Daily Wear")} id="tq-dailywear" role="button" tabIndex={0} target="">{"\n                                        "}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={"category-thumbnail \x6dr-2"} width="20" height="20"><circle cx="8.8" cy="12" r="4.5" /><circle cx="8.8" cy="12" r="2.1" /><circle cx="15.2" cy="12" r="4.5" /><circle cx="15.2" cy="12" r="2.1" /></svg>
                 Daily Wear</a>
               <ul className={"secondlevel-menu"} role="menu" aria-hidden="true" aria-label="tq-dailywear" style={{ left: "-633.469px", minHeight: "558.344px" }}>
                 <li className={"dropdown-item dropdown \x70y-c-1 secondlevel-menu-item   0 show"} role="presentation">
@@ -3367,7 +3367,7 @@ function ImportedNav({ onCloseMenu }: { onCloseMenu: () => void }) {
               </ul>
             </li>
             <li className={"nav-item dropdown firstlevel-menu-item megamenu-item"} role="presentation">
-              <a aria-expanded="false" aria-haspopup="true" className={"nav-link dropdown-toggle"} data-toggle="dropdown" href={menuUrl("Gemstone")} id="clp-gemstone" role="button" tabIndex={0} target="">{"\n                                        "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail \x6dr-2"} alt="" height="30" width="30" />
+              <a aria-expanded="false" aria-haspopup="true" className={"nav-link dropdown-toggle"} data-toggle="dropdown" href={menuUrl("Gemstone")} id="clp-gemstone" role="button" tabIndex={0} target="">{"\n                                        "}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={"category-thumbnail \x6dr-2"} width="20" height="20"><circle cx="12" cy="12" r="8.5" /><polygon points="12,7.8 15,9 16.2,12 15,15 12,16.2 9,15 7.8,12 9,9" /><path d="M12 3.5V7.8M12 16.2v4.3M3.5 12H7.8M16.2 12h4.3M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3" /></svg>
                 Gemstone</a>
               <ul className={"secondlevel-menu"} role="menu" aria-hidden="true" aria-label="clp-gemstone" style={{ left: "-780.875px", minHeight: "558.344px" }}>
                 <li className={"dropdown-item dropdown \x70y-c-1 secondlevel-menu-item   0 show"} role="presentation">
@@ -3419,7 +3419,7 @@ function ImportedNav({ onCloseMenu }: { onCloseMenu: () => void }) {
               </ul>
             </li>
             <li className={"nav-item dropdown firstlevel-menu-item megamenu-item"} role="presentation">
-              <a aria-expanded="false" aria-haspopup="true" className={"nav-link dropdown-toggle"} data-toggle="dropdown" href={menuUrl("Wedding")} id="clp-rivaah" role="button" tabIndex={0} target="">{"\n                                        "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail \x6dr-2"} alt="" height="30" width="30" />
+              <a aria-expanded="false" aria-haspopup="true" className={"nav-link dropdown-toggle"} data-toggle="dropdown" href={menuUrl("Wedding")} id="clp-rivaah" role="button" tabIndex={0} target="">{"\n                                        "}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={"category-thumbnail \x6dr-2"} width="20" height="20"><circle cx="9.2" cy="13.5" r="5" /><circle cx="14.8" cy="13.5" r="5" /><path d="M13 6.2l1.8-2.2 1.8 2.2-1.8 2.3L13 6.2Z" /></svg>
                 Wedding</a>
               <ul className={"secondlevel-menu"} role="menu" aria-hidden="true" aria-label="clp-rivaah" style={{ left: "-925.75px", minHeight: "558.344px" }}>
                 <li className={"dropdown-item dropdown \x70y-c-1 secondlevel-menu-item   0 show"} role="presentation">
@@ -3563,7 +3563,7 @@ function ImportedNav({ onCloseMenu }: { onCloseMenu: () => void }) {
               </ul>
             </li>
             <li className={"nav-item dropdown firstlevel-menu-item megamenu-item"} role="presentation">
-              <a aria-expanded="false" aria-haspopup="true" className={"nav-link dropdown-toggle"} data-toggle="dropdown" href={menuUrl("Gifting")} id="" role="button" tabIndex={0} target="">{"\n                                        "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail \x6dr-2"} alt="" height="30" width="30" />
+              <a aria-expanded="false" aria-haspopup="true" className={"nav-link dropdown-toggle"} data-toggle="dropdown" href={menuUrl("Gifting")} id="" role="button" tabIndex={0} target="">{"\n                                        "}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={"category-thumbnail \x6dr-2"} width="20" height="20"><rect x="4" y="10.5" width="16" height="9.5" rx="1.2" /><rect x="3" y="7" width="18" height="3.5" rx="0.8" /><path d="M12 7v13" /><path d="M12 7H8.5a2 2 0 1 1 0-4c2.1 0 3.5 4 3.5 4Z" /><path d="M12 7h3.5a2 2 0 1 0 0-4c-2.1 0-3.5 4-3.5 4Z" /></svg>
                 Gifting</a>
               <ul className={"secondlevel-menu"} role="menu" aria-hidden="true" aria-label="tq-tanishq-gifting" style={{ left: "-1059.61px", minHeight: "558.344px" }}>
                 <li className={"dropdown-item dropdown \x70y-c-1 secondlevel-menu-item   0 show"} role="presentation">
@@ -3809,11 +3809,11 @@ function ImportedNav({ onCloseMenu }: { onCloseMenu: () => void }) {
               </ul>
             </li>
             <li className={"nav-item firstlevel-menu-item"} role="presentation">
-              <a className={"nav-link"} href={menuUrl("Under 50K")} id="clp-under-50k" role="link" tabIndex={0} target="">{"\n                                        "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail \x6dr-2"} alt="" height="30" width="30" />
+              <a className={"nav-link"} href={menuUrl("Under 50K")} id="clp-under-50k" role="link" tabIndex={0} target="">{"\n                                        "}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={"category-thumbnail \x6dr-2"} width="20" height="20"><circle cx="9" cy="14.5" r="5" /><path d="M7.2 9.5L9 6.5l1.8 3" /><path d="M6.8 7.8h4.4" /><path d="M13.5 9.2l4.2-4.2H21v3.3l-4.2 4.2-3.3-3.3Z" /><circle cx="18.8" cy="7.2" r="0.6" /></svg>
                 Under 50K</a>
             </li>
             <li className={"nav-item dropdown firstlevel-menu-item megamenu-item"} role="presentation">
-              <a aria-expanded="false" aria-haspopup="true" className={"nav-link dropdown-toggle"} data-toggle="dropdown" href="#" id="tq-more" role="button" tabIndex={0} target="">{"\n                                        "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail \x6dr-2"} alt="" height="30" width="30" />
+              <a aria-expanded="false" aria-haspopup="true" className={"nav-link dropdown-toggle"} data-toggle="dropdown" href="#" id="tq-more" role="button" tabIndex={0} target="">{"\n                                        "}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={"category-thumbnail \x6dr-2"} width="20" height="20"><rect x="3.5" y="3.5" width="17" height="17" rx="4" /><circle cx="8" cy="12" r="0.85" fill="currentColor" stroke="none" /><circle cx="12" cy="12" r="0.85" fill="currentColor" stroke="none" /><circle cx="16" cy="12" r="0.85" fill="currentColor" stroke="none" /></svg>
                 More</a>
               <ul className={"secondlevel-menu"} role="menu" aria-hidden="true" aria-label="tq-more" style={{ left: "-1325.97px", minHeight: "558.344px" }}>
                 <li className={"dropdown-item dropdown \x70y-c-1 secondlevel-menu-item   0 show"} role="presentation">

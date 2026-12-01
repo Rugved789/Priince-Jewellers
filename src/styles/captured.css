@@ -3962,7 +3962,7 @@ dt { color: rgb(73, 80, 87); font-weight: normal; }
   .main-menu.menu-toggleable-left { background-color: rgb(255, 255, 255); z-index: 999999; }
 }
 @media (min-width: 1024px) {
-  .main-menu.menu-toggleable-left { padding-top: 5rem; padding-bottom: 0.2rem; }
+  .main-menu.menu-toggleable-left { padding-top: 0.25rem; padding-bottom: 0.2rem; }
 }
 .logout-btn { padding: 0px 0px 20px 25px; display: flex; -webkit-box-align: center; align-items: center; gap: 10px; }
 .logout-btn .m-footer-category-h { font-family: Fraunces, serif; font-size: 14px; font-weight: 300; line-height: 19.04px; letter-spacing: -0.02em; text-align: left; }
@@ -4142,9 +4142,11 @@ header.header.sticky { box-shadow: rgba(0, 0, 0, 0.08) 0px 24px 36px -20px; }
 @media (max-width: 1049.98px) {
   .navbar-megamenu .firstlevel-menu li a { font: 400 11px "IBM Plex Sans", sans-serif !important; }
 }
-.navbar-megamenu .firstlevel-menu li a img { width: 20px; height: 20px; border-radius: 0px; }
+.navbar-megamenu .firstlevel-menu li a img, .navbar-megamenu .firstlevel-menu li a svg.category-thumbnail { width: 20px; height: 20px; border-radius: 0px; flex-shrink: 0; }
+.navbar-megamenu .firstlevel-menu li a svg.category-thumbnail { color: #71717a; transition: color 0.2s ease; }
+.navbar-megamenu .firstlevel-menu .firstlevel-menu-item .nav-link:hover svg.category-thumbnail, .navbar-megamenu .firstlevel-menu .firstlevel-menu-item .nav-link:focus svg.category-thumbnail, .navbar-megamenu .firstlevel-menu .firstlevel-menu-item.show .nav-link svg.category-thumbnail { color: rgb(131, 39, 41); }
 @media (max-width: 1299.98px) {
-  .navbar-megamenu .firstlevel-menu li a img { width: 17px; height: 17px; }
+  .navbar-megamenu .firstlevel-menu li a img, .navbar-megamenu .firstlevel-menu li a svg.category-thumbnail { width: 17px; height: 17px; }
 }
 .navbar-megamenu .firstlevel-menu li ul.secondlevel-menu { background: rgba(0, 0, 0, 0.1); position: absolute; top: 100%; left: 0px; opacity: 0; visibility: hidden; transform: translateY(0px); transition: 300ms ease-in-out; box-shadow: rgba(110, 108, 108, 0.3) 0px 7px 10px 0px; margin-top: 0px !important; }
 @media (max-width: 767.98px) {

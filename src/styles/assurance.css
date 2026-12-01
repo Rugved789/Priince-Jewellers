@@ -1,0 +1,291 @@
+/* ==========================================================================
+   Priince Jewellers Assurance Section (Mobile, Tablet, Desktop)
+   Scoped strictly to .pj-assure so nothing outside this section is affected.
+   ========================================================================== */
+
+:root {
+  --pj-assure-gold-1: #e6c089;
+  --pj-assure-gold-2: #c99a5b;
+  --pj-assure-gold-3: #a8742f;
+  --pj-assure-ink: #111111;
+  --pj-assure-maroon: #8b1e2b;
+  --pj-assure-label: #3a0a0a;
+  --pj-assure-grey: #7a7a7a;
+  --pj-assure-vdivider: #e3dcdc;
+  --pj-assure-hdivider: #efe7e7;
+
+  --pj-assure-font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+
+  --pj-assure-icon-mobile: 44px;
+  --pj-assure-icon-tablet: 52px;
+  --pj-assure-icon-desktop: 64px;
+}
+
+.pj-assure {
+  width: 100%;
+  background: #ffffff;
+  overflow-x: clip;
+  box-sizing: border-box;
+}
+
+.pj-assure *,
+.pj-assure *::before,
+.pj-assure *::after {
+  box-sizing: border-box;
+}
+
+/* ── Top Part (A + B): Heading + Primary USPs ────────────────────────────── */
+.pj-assure__top {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 32px 14px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+.pj-assure__head {
+  text-align: center;
+  width: 100%;
+}
+
+.pj-assure__title {
+  font-family: var(--pj-assure-font-serif);
+  font-weight: 500;
+  font-size: clamp(21px, 6.4vw, 26px);
+  line-height: 1.15;
+  color: var(--pj-assure-ink);
+  margin: 0;
+  white-space: nowrap;
+}
+
+.pj-assure__title-accent {
+  color: var(--pj-assure-maroon);
+}
+
+.pj-assure__subtitle {
+  font-family: var(--pj-assure-font-serif);
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--pj-assure-grey);
+  margin: 10px 0 0;
+}
+
+.pj-assure__vdivider {
+  display: none;
+}
+
+.pj-assure__primary-wrap {
+  width: 100%;
+}
+
+/* Primary 3-col row on mobile (no wrap) */
+.pj-assure__primary-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+/* ── Horizontal Divider ──────────────────────────────────────────────────── */
+.pj-assure__hdivider {
+  width: 100%;
+  height: 1px;
+  border: 0;
+  background-color: var(--pj-assure-hdivider);
+  margin: 0;
+}
+
+/* ── Bottom Part (C): 4 Secondary USPs ───────────────────────────────────── */
+.pj-assure__bottom {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 14px 36px;
+}
+
+/* 2x2 grid on mobile */
+.pj-assure__secondary-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 16px;
+  row-gap: 26px;
+  align-items: start;
+}
+
+/* ── Shared USP Item Style (all 7 items) ─────────────────────────────────── */
+.pj-assure__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  transition-delay: var(--pj-assure-delay, 0s);
+}
+
+.pj-assure.is-visible .pj-assure__item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.pj-assure__icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--pj-assure-icon-mobile);
+  height: var(--pj-assure-icon-mobile);
+  flex-shrink: 0;
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.pj-assure__icon-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.pj-assure__label {
+  margin: 0;
+  font-family: var(--pj-assure-font-serif);
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1.25;
+  color: var(--pj-assure-label);
+  text-align: center;
+}
+
+/* ==========================================================================
+   TABLET LAYOUT (768px to 1023px)
+   ========================================================================== */
+@media (min-width: 768px) {
+  .pj-assure__top {
+    padding: 44px 24px;
+    gap: 36px;
+  }
+
+  .pj-assure__title {
+    font-size: 42px;
+  }
+
+  .pj-assure__subtitle {
+    font-size: 18px;
+  }
+
+  .pj-assure__primary-list {
+    gap: 36px;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .pj-assure__icon-wrap {
+    width: var(--pj-assure-icon-tablet);
+    height: var(--pj-assure-icon-tablet);
+  }
+
+  .pj-assure__primary-list .pj-assure__label {
+    font-size: 16px;
+  }
+
+  .pj-assure__bottom {
+    padding: 44px 24px;
+  }
+
+  .pj-assure__secondary-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 28px;
+  }
+
+  .pj-assure__secondary-list .pj-assure__label {
+    font-size: 14px;
+  }
+}
+
+/* ==========================================================================
+   DESKTOP LAYOUT (1024px and above)
+   ========================================================================== */
+@media (min-width: 1024px) {
+  .pj-assure__top {
+    display: grid;
+    grid-template-columns: 1fr 1px 1fr;
+    align-items: center;
+    padding: 80px 32px;
+    gap: 0;
+  }
+
+  .pj-assure__head {
+    padding-right: 40px;
+  }
+
+  .pj-assure__title {
+    font-size: clamp(38px, 3.8vw, 56px);
+    white-space: nowrap;
+  }
+
+  .pj-assure__subtitle {
+    font-size: 22px;
+  }
+
+  .pj-assure__vdivider {
+    display: block;
+    width: 1px;
+    height: 150px;
+    background-color: var(--pj-assure-vdivider);
+  }
+
+  .pj-assure__primary-wrap {
+    padding-left: 40px;
+  }
+
+  .pj-assure__primary-list {
+    max-width: none;
+    gap: 40px;
+  }
+
+  .pj-assure__icon-wrap {
+    width: var(--pj-assure-icon-desktop);
+    height: var(--pj-assure-icon-desktop);
+  }
+
+  .pj-assure__primary-list .pj-assure__label,
+  .pj-assure__secondary-list .pj-assure__label {
+    font-size: 19px;
+  }
+
+  .pj-assure__bottom {
+    padding: 56px 24px;
+  }
+
+  .pj-assure__secondary-list {
+    gap: 64px;
+  }
+
+  @media (hover: hover) {
+    .pj-assure__item:hover .pj-assure__icon-wrap {
+      transform: scale(1.06);
+      filter: drop-shadow(0 4px 10px rgba(201, 154, 91, 0.45));
+    }
+  }
+}
+
+/* ── Reduced Motion ──────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .pj-assure__item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .pj-assure__icon-wrap {
+    transition: none !important;
+  }
+}

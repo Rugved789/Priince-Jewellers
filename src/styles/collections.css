@@ -1,0 +1,426 @@
+/* ==========================================================================
+   Priince Jewellers Collections Section (Mobile, Tablet, Desktop)
+   Scoped strictly to .pj-col so nothing outside this section is affected.
+   ========================================================================== */
+
+:root {
+  /* Palette & theme variables */
+  --pj-col-heading: #2a0808;
+  --pj-col-subtitle: #6b6b6b;
+  --pj-col-font-serif: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+
+  /* Tile 1: Teal */
+  --pj-col-teal-1: #1e5a57;
+  --pj-col-teal-2: #2f6f6c;
+  --pj-col-teal-3: #123f3c;
+
+  /* Tile 2: Cream */
+  --pj-col-cream-1: #f6d9b8;
+  --pj-col-cream-2: #e9b988;
+  --pj-col-cream-text: #7a1224;
+
+  /* Tile 3: Forest */
+  --pj-col-forest-1: #0e1a12;
+  --pj-col-forest-2: #1d2b1f;
+  --pj-col-forest-3: #070d08;
+  --pj-col-forest-glow: rgba(255, 214, 140, 0.22);
+
+  /* Radii & spacing */
+  --pj-col-radius-desktop: 10px;
+  --pj-col-radius-mobile: 12px;
+  --pj-col-gap-desktop: 8px;
+  --pj-col-gap-mobile: 12px;
+  --pj-col-max-width: 1200px;
+}
+
+.pj-col {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-x: clip;
+  padding: 28px 14px 36px;
+}
+
+@media (min-width: 768px) {
+  .pj-col {
+    padding: 36px 20px 44px;
+  }
+}
+
+/* ─── Section Heading ─────────────────────────────────────────────────────── */
+.pj-col-header {
+  max-width: var(--pj-col-max-width);
+  margin: 0 auto 36px;
+  text-align: center;
+}
+
+.pj-col-title {
+  margin: 0;
+  font-family: var(--pj-col-font-serif);
+  font-weight: 500;
+  color: var(--pj-col-heading);
+  font-size: clamp(19px, 5.8vw, 22px);
+  line-height: 1.2;
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+
+.pj-col-subtitle {
+  margin: 6px 0 0;
+  font-family: var(--pj-col-font-serif);
+  font-weight: 400;
+  color: var(--pj-col-subtitle);
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+@media (min-width: 768px) {
+  .pj-col-title {
+    font-size: 28px;
+  }
+  .pj-col-subtitle {
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .pj-col-title {
+    font-size: 34px;
+  }
+  .pj-col-subtitle {
+    font-size: 18px;
+  }
+}
+
+/* ─── Grid Layout ─────────────────────────────────────────────────────────── */
+.pj-col-grid {
+  max-width: var(--pj-col-max-width);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--pj-col-gap-mobile);
+}
+
+@media (min-width: 768px) {
+  .pj-col-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: var(--pj-col-gap-desktop);
+    height: 480px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .pj-col-grid {
+    height: 600px;
+  }
+}
+
+/* ─── Tile Base ───────────────────────────────────────────────────────────── */
+.pj-col-tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--pj-col-radius-mobile);
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.25);
+  transition: transform 0.25s ease, box-shadow 0.35s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pj-col-tile--tall {
+  aspect-ratio: 1 / 1;
+}
+
+.pj-col-tile--wide {
+  aspect-ratio: 1 / 0.62;
+}
+
+@media (min-width: 768px) {
+  .pj-col-tile {
+    border-radius: var(--pj-col-radius-desktop);
+    aspect-ratio: auto;
+    height: 100%;
+  }
+
+  .pj-col-tile--tall {
+    grid-column: 1;
+    grid-row: 1 / -1;
+  }
+
+  .pj-col-tile--wide {
+    grid-column: 2;
+  }
+}
+
+/* Focus & Tap Feedback */
+.pj-col-tile:focus-visible {
+  outline: 3px solid #8b1e2b;
+  outline-offset: 3px;
+}
+
+@media (max-width: 767.98px) {
+  .pj-col-tile:active {
+    transform: scale(0.98);
+  }
+}
+
+/* ─── Themed Backgrounds ──────────────────────────────────────────────────── */
+.pj-col-tile--teal {
+  background: linear-gradient(
+    150deg,
+    var(--pj-col-teal-1) 0%,
+    var(--pj-col-teal-2) 50%,
+    var(--pj-col-teal-3) 100%
+  );
+}
+
+.pj-col-tile--cream {
+  background: linear-gradient(
+    160deg,
+    var(--pj-col-cream-1) 0%,
+    var(--pj-col-cream-2) 100%
+  );
+}
+
+.pj-col-tile--forest {
+  background: linear-gradient(
+    150deg,
+    var(--pj-col-forest-1) 0%,
+    var(--pj-col-forest-2) 55%,
+    var(--pj-col-forest-3) 100%
+  );
+}
+
+/* Spotlights & Streaks Layer */
+.pj-col-scene {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease, filter 0.35s ease;
+}
+
+.pj-col-tile--teal .pj-col-scene {
+  background: radial-gradient(
+    circle at 50% 38%,
+    rgba(255, 255, 255, 0.22),
+    transparent 55%
+  );
+}
+
+.pj-col-tile--cream .pj-col-scene {
+  background:
+    linear-gradient(
+      -20deg,
+      transparent 16%,
+      rgba(255, 255, 255, 0.55) 26%,
+      transparent 38%
+    ),
+    linear-gradient(
+      -20deg,
+      transparent 52%,
+      rgba(255, 255, 255, 0.45) 62%,
+      transparent 74%
+    );
+  opacity: 0.25;
+}
+
+.pj-col-tile--forest .pj-col-scene {
+  background: radial-gradient(
+    circle at 26% 50%,
+    var(--pj-col-forest-glow),
+    transparent 58%
+  );
+}
+
+/* Fine fabric texture SVG overlay (Teal tile) */
+.pj-col-texture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.12;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+
+/* Inset vignette kept above scene & texture */
+.pj-col-vignette {
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ─── Product Cutout Placement ────────────────────────────────────────────── */
+.pj-col-media {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+/* Tall tile: centered, slightly above vertical center */
+.pj-col-tile--tall .pj-col-media {
+  left: 50%;
+  top: 40%;
+  width: 58%;
+  height: 54%;
+  transform: translate(-50%, -50%) rotate(var(--pj-col-rot, 0deg));
+  transition: transform 0.35s ease;
+}
+
+@media (min-width: 768px) {
+  .pj-col-tile--tall .pj-col-media {
+    width: 62%;
+    height: 56%;
+  }
+}
+
+/* Wide tiles: left half, vertically centered */
+.pj-col-tile--wide .pj-col-media {
+  left: 4%;
+  top: 50%;
+  width: 38%;
+  height: 78%;
+  transform: translateY(-50%) rotate(var(--pj-col-rot, 0deg));
+  transition: transform 0.35s ease;
+}
+
+@media (min-width: 768px) {
+  .pj-col-tile--wide .pj-col-media {
+    left: 4%;
+    width: 44%;
+    height: 78%;
+  }
+}
+
+.pj-col-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(12px 18px 14px rgba(0, 0, 0, 0.4));
+}
+
+/* ─── Overlay Titles ──────────────────────────────────────────────────────── */
+.pj-col-label {
+  position: absolute;
+  z-index: 3;
+  font-family: var(--pj-col-font-serif);
+  font-weight: 500;
+  line-height: 1.12;
+  margin: 0;
+  pointer-events: none;
+}
+
+/* Tile 1: bottom center, ~48px from bottom on desktop */
+.pj-col-tile--tall .pj-col-label {
+  left: 20px;
+  right: 20px;
+  bottom: 28px;
+  text-align: center;
+  color: #ffffff;
+  font-size: 32px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+@media (min-width: 768px) {
+  .pj-col-tile--tall .pj-col-label {
+    bottom: 36px;
+    font-size: 34px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .pj-col-tile--tall .pj-col-label {
+    bottom: 48px;
+    font-size: 54px;
+  }
+}
+
+/* Tiles 2 & 3: right half, vertically centered, left-aligned */
+.pj-col-tile--wide .pj-col-label {
+  left: 50%;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  text-align: left;
+  font-size: 24px;
+}
+
+@media (min-width: 768px) {
+  .pj-col-tile--wide .pj-col-label {
+    left: 52%;
+    right: 22px;
+    font-size: 28px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .pj-col-tile--wide .pj-col-label {
+    left: 52%;
+    right: 28px;
+    font-size: 40px;
+  }
+}
+
+.pj-col-tile--cream .pj-col-label {
+  color: var(--pj-col-cream-text);
+}
+
+.pj-col-tile--forest .pj-col-label {
+  color: #ffffff;
+}
+
+.pj-col-label--italic {
+  font-style: italic;
+}
+
+/* ─── Desktop Hover Effects ───────────────────────────────────────────────── */
+@media (hover: hover) and (min-width: 1024px) {
+  .pj-col-tile:hover {
+    box-shadow:
+      inset 0 0 80px rgba(0, 0, 0, 0.25),
+      0 14px 32px rgba(0, 0, 0, 0.18);
+  }
+
+  .pj-col-tile:hover .pj-col-scene {
+    filter: brightness(1.18);
+  }
+
+  .pj-col-tile--cream:hover .pj-col-scene {
+    opacity: 0.35;
+  }
+
+  .pj-col-tile--tall:hover .pj-col-media {
+    transform: translate(-50%, -50%) rotate(var(--pj-col-rot, 0deg)) scale(1.05);
+  }
+
+  .pj-col-tile--wide:hover .pj-col-media {
+    transform: translateY(-50%) rotate(var(--pj-col-rot, 0deg)) scale(1.05);
+  }
+}
+
+/* ─── Reduced Motion ──────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .pj-col-tile,
+  .pj-col-scene,
+  .pj-col-media {
+    transition: none !important;
+  }
+
+  .pj-col-tile:active,
+  .pj-col-tile:hover .pj-col-media {
+    transform: translate(-50%, -50%) rotate(var(--pj-col-rot, 0deg)) !important;
+  }
+
+  .pj-col-tile--wide:hover .pj-col-media {
+    transform: translateY(-50%) rotate(var(--pj-col-rot, 0deg)) !important;
+  }
+}

@@ -1,0 +1,327 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.129 0.042 264.695);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.129 0.042 264.695);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.129 0.042 264.695);
+  --primary: oklch(0.208 0.042 265.755);
+  --primary-foreground: oklch(0.984 0.003 247.858);
+  --secondary: oklch(0.968 0.007 247.896);
+  --secondary-foreground: oklch(0.208 0.042 265.755);
+  --muted: oklch(0.968 0.007 247.896);
+  --muted-foreground: oklch(0.554 0.046 257.417);
+  --accent: oklch(0.968 0.007 247.896);
+  --accent-foreground: oklch(0.208 0.042 265.755);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(0.929 0.013 255.508);
+  --input: oklch(0.929 0.013 255.508);
+  --ring: oklch(0.704 0.04 256.788);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.984 0.003 247.858);
+  --sidebar-foreground: oklch(0.129 0.042 264.695);
+  --sidebar-primary: oklch(0.208 0.042 265.755);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.968 0.007 247.896);
+  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
+  --sidebar-border: oklch(0.929 0.013 255.508);
+  --sidebar-ring: oklch(0.704 0.04 256.788);
+}
+
+.dark {
+  --background: oklch(0.129 0.042 264.695);
+  --foreground: oklch(0.984 0.003 247.858);
+  --card: oklch(0.208 0.042 265.755);
+  --card-foreground: oklch(0.984 0.003 247.858);
+  --popover: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.984 0.003 247.858);
+  --primary: oklch(0.929 0.013 255.508);
+  --primary-foreground: oklch(0.208 0.042 265.755);
+  --secondary: oklch(0.279 0.041 260.031);
+  --secondary-foreground: oklch(0.984 0.003 247.858);
+  --muted: oklch(0.279 0.041 260.031);
+  --muted-foreground: oklch(0.704 0.04 256.788);
+  --accent: oklch(0.279 0.041 260.031);
+  --accent-foreground: oklch(0.984 0.003 247.858);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.551 0.027 264.364);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.208 0.042 265.755);
+  --sidebar-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.279 0.041 260.031);
+  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.551 0.027 264.364);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+/* site-import tokens: begin (generated; re-import replaces this block) */
+/* Imported clone roles use prefixed Tailwind utilities
+   (bg-site-import-primary, text-site-import-foreground, …); edit the
+   --site-import-* variables to restyle the clone. Unprefixed roles theme new UI. */
+:root {
+  --background: oklch(1 0 0);
+  --site-import-background: oklch(1 0 0);
+  --foreground: oklch(0.25196 0 0);
+  --site-import-foreground: oklch(0.25196 0 0);
+  --primary: oklch(0.416 0.12604 23.32);
+  --site-import-primary: oklch(0.416 0.12604 23.32);
+  --primary-foreground: oklch(0.985 0 0);
+  --site-import-primary-foreground: oklch(0.985 0 0);
+  --accent: oklch(0.49541 0.10652 20.17);
+  --site-import-accent: oklch(0.49541 0.10652 20.17);
+  --border: oklch(0.90996 0.00291 84.56);
+  --site-import-border: oklch(0.90996 0.00291 84.56);
+  --card: oklch(0.97315 0 0);
+  --site-import-card: oklch(0.97315 0 0);
+  --muted-foreground: oklch(0.57408 0.00708 75.37);
+  --site-import-muted-foreground: oklch(0.57408 0.00708 75.37);
+  --muted: oklch(0.93719 0.01221 4.76);
+  --site-import-muted: oklch(0.93719 0.01221 4.76);
+}
+/* Design tokens captured from the imported site, registered as Tailwind
+   utilities (bg-<name>, text-<name>, font-<name>). var() values live in
+   the imported stylesheet's :root. */
+@theme inline {
+  --font-sans: nunito_sansregular;
+  --color-site-import-background: var(--site-import-background);
+  --color-site-import-foreground: var(--site-import-foreground);
+  --color-site-import-primary: var(--site-import-primary);
+  --color-site-import-primary-foreground: var(--site-import-primary-foreground);
+  --color-site-import-accent: var(--site-import-accent);
+  --color-site-import-border: var(--site-import-border);
+  --color-site-import-card: var(--site-import-card);
+  --color-site-import-muted-foreground: var(--site-import-muted-foreground);
+  --color-site-import-muted: var(--site-import-muted);
+  --color-cyan: var(--cyan);
+  --color-dark: var(--dark);
+  --color-gray: var(--gray);
+  --color-gray-dark: var(--gray-dark);
+  --color-indigo: var(--indigo);
+  --color-info: var(--info);
+  --color-light: var(--light);
+  --color-nudge-bg: var(--nudge-bg);
+  --color-nudge-border: var(--nudge-border);
+  --color-nudge-gold: var(--nudge-gold);
+  --color-nudge-gold-dark: var(--nudge-gold-dark);
+  --color-nudge-gold-light: var(--nudge-gold-light);
+  --color-nudge-subtext: var(--nudge-subtext);
+  --color-nudge-surface: var(--nudge-surface);
+  --color-nudge-text: var(--nudge-text);
+  --color-orange: var(--orange);
+  --color-pink: var(--pink);
+  --color-purple: var(--purple);
+  --color-secondary: var(--secondary);
+  --color-skin-banner-background-color-1: var(--skin-banner-background-color-1);
+  --color-skin-banner-background-color-2: var(--skin-banner-background-color-2);
+  --color-skin-banner-text-color-1: var(--skin-banner-text-color-1);
+  --font-skin-body-font: var(--skin-body-font);
+  --color-skin-border-color-1: var(--skin-border-color-1);
+  --color-skin-heading-color-1: var(--skin-heading-color-1);
+  --color-skin-heading-color-1-invert: var(--skin-heading-color-1-invert);
+  --color-skin-link-color-1: var(--skin-link-color-1);
+  --color-skin-link-color-2: var(--skin-link-color-2);
+  --color-skin-menu-color-1: var(--skin-menu-color-1);
+  --color-skin-menu-color-1-invert: var(--skin-menu-color-1-invert);
+  --color-skin-menu-color-2: var(--skin-menu-color-2);
+  --color-skin-primary-color-1: var(--skin-primary-color-1);
+  --color-skin-primary-color-2: var(--skin-primary-color-2);
+  --color-skin-primary-color-invert-1: var(--skin-primary-color-invert-1);
+  --color-skin-selectbox-background-color-1: var(--skin-selectbox-background-color-1);
+  --color-swiper-theme-color: var(--swiper-theme-color);
+  --color-teal: var(--teal);
+  --color-warning: var(--warning);
+  --color-yellow: var(--yellow);
+}
+@theme reference {
+  --breakpoint-lg: 1024px;
+  --breakpoint-lg-custom: 1050px;
+  --breakpoint-md: 768px;
+  --breakpoint-sm: 576px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-xl-custom: 1200px;
+  --breakpoint-xs-custom: 400px;
+  --breakpoint-xxl: 1300px;
+  --breakpoint-xxxl: 1400px;
+  --breakpoint-xxxl-custom: 1500px;
+  --breakpoint-xxxxl: 1700px;
+  --color-blue: #0070d2;
+  --color-close-menu-bg: #eee;
+  --color-danger: #c00;
+  --color-dark-gray: #444;
+  --color-darker-gray: #222;
+  --color-green: #1fa042;
+  --color-grey-transparent-1: rgba(0, 0, 0, 65%);
+  --color-grey-transparent-2: rgba(0, 0, 0, 25%);
+  --color-grey1: #f9f9f9;
+  --color-grey2: #eee;
+  --color-grey3: #ccc;
+  --color-grey4: #999;
+  --color-grey5: #666;
+  --color-grey6: #444;
+  --color-grey7: #222;
+  --color-grey8: #333;
+  --color-horizontal-border-grey: #999;
+  --color-horizontal-rule-grey: #ccc;
+  --color-hr-border-color: #ccc;
+  --color-light-blue: #7ed0ee;
+  --color-light-gray: #f9f9f9;
+  --color-link-color: #444;
+  --color-menu-link: #444;
+  --color-primary: var(--site-import-primary);
+  --color-product-number-grey: #ccc;
+  --color-red: #c00;
+  --color-slightly-darker-gray: #999;
+  --color-success: #1fa042;
+  --font-family-monospace: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+/* site-import tokens: end */
+:root {
+  --gold: oklch(0.74 0.13 82);
+  --gold-foreground: oklch(0.25 0.05 60);
+}
+@theme inline {
+  --color-gold: var(--gold);
+  --color-gold-foreground: var(--gold-foreground);
+}
+
+
+:root { --footer: #2E0709; }
+@theme inline { --color-footer: var(--footer); }
+footer.bg-footer { background: var(--footer); color: #ffffff; display: block; position: static; padding: 0; border-top: 3px solid var(--gold); }
+.offer-overlay { position: fixed; inset: 0; z-index: 3000; background: oklch(0.12 0.02 22 / 68%); display: grid; place-items: center; padding: 20px; backdrop-filter: blur(3px); }
+.offer-panel { position: relative; width: min(100%, 520px); max-height: 85vh; overflow: auto; padding: 0; border: 1px solid color-mix(in oklab, var(--gold) 55%, transparent); border-radius: 8px; background: var(--background); box-shadow: 0 24px 80px color-mix(in oklab, var(--foreground) 24%, transparent); }
+.offer-panel > img { display: block; max-height: 280px; width: 100%; margin: 0; object-fit: cover; }
+.offer-panel-content { padding: 28px 32px 32px; }
+.offer-panel h2 { margin: 0; color: var(--site-import-primary); font-family: var(--font-sans); font-size: 1.65rem; font-weight: 700; line-height: 1.2; }
+.offer-panel p { margin: 12px 0 22px; color: var(--site-import-muted-foreground); font-size: 0.95rem; line-height: 1.65; }
+.offer-panel .offer-kicker { margin: 0 0 8px; color: var(--gold-foreground); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+.offer-panel > button { border-radius: 999px; }
+.admin-page { min-height: 100vh; background: var(--site-import-background); color: var(--site-import-foreground); }
+.admin-page .admin-topline { border-bottom: 3px solid var(--gold); background: var(--footer); color: var(--site-import-primary-foreground); }
+.admin-page .admin-topline p { color: color-mix(in oklab, var(--site-import-primary-foreground) 75%, transparent); }
+.admin-page .admin-tab[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--gold); }
+.admin-page .admin-field { display: block; width: 100%; margin-top: 6px; border: 1px solid var(--site-import-border); border-radius: 5px; background: var(--site-import-background); padding: 10px 12px; color: var(--site-import-foreground); outline: none; }
+.admin-page .admin-field:focus { border-color: var(--site-import-primary); box-shadow: 0 0 0 2px color-mix(in oklab, var(--site-import-primary) 18%, transparent); }
+.admin-page .admin-section { border-bottom: 1px solid var(--site-import-border); padding: 18px 0; }
+.admin-page .admin-social { color: var(--gold); }
+
+@media (max-width: 1023px) {
+  .close-menu .html-slot-container.col-sm-6.col-8:has(.promotion-content.login-mobile-link) {
+    display: none !important;
+  }
+}
+
+#homepage .homepage-gift-of-choice-and-exchange-section a.cta > i.fa-chevron-right {
+  display: none !important;
+}
+
+#homepage .homepage-gift-of-choice-and-exchange-section a.cta::after {
+  content: "→";
+  display: inline-block;
+  margin-inline-start: 0.55em;
+  font-family: inherit;
+}
+
+#homepage .experience-commerce_assets-sixImageLayout {
+  display: none !important;
+}

@@ -1,0 +1,3 @@
+import { createFileRoute } from '@tanstack/react-router';
+import { AdminCenter } from '@/components/AdminCenter';
+export const Route=createFileRoute('/colortouch')({ssr:false,head:()=>({meta:[{title:'Administration | Priince Jewellers'},{name:'description',content:'Private Priince Jewellers store administration.'},{property:'og:title',content:'Administration | Priince Jewellers'},{property:'og:description',content:'Private store administration.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary'},{name:'robots',content:'noindex, nofollow, noarchive'},{name:'googlebot',content:'noindex, nofollow, noarchive'}]}),component:AdminCenter});

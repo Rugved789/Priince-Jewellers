@@ -1,0 +1,341 @@
+/* ==========================================================================
+   "Find Your Perfect Match / Shop by Categories" Section Styles
+   Scoped strictly to .pj-cat-section so nothing else on the page is affected.
+   ========================================================================== */
+
+:root {
+  /* Theme colors — swap these 3 variables to switch backdrop theme (e.g. maroon, emerald, navy) */
+  --pj-cat-bg-start: #2f6f6c;
+  --pj-cat-bg-mid: #4e9c98;
+  --pj-cat-bg-end: #2a6360;
+
+  --pj-cat-ink: #1a1a1a;
+  --pj-cat-muted: #6b6b6b;
+  --pj-cat-maroon: #8b1e1e;
+  --pj-cat-border: #e6dcdc;
+  --pj-cat-radius: 10px;
+
+  --pj-cat-font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --pj-cat-font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.pj-cat-section {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 14px 48px;
+  box-sizing: border-box;
+  overflow-x: clip;
+}
+
+.pj-cat-section *,
+.pj-cat-section *::before,
+.pj-cat-section *::after {
+  box-sizing: border-box;
+}
+
+/* ── Section Header ──────────────────────────────────────────────────────── */
+.pj-cat-header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.pj-cat-title {
+  font-family: var(--pj-cat-font-serif);
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--pj-cat-ink);
+  margin: 0;
+}
+
+.pj-cat-subtitle {
+  font-family: var(--pj-cat-font-serif);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--pj-cat-muted);
+  margin: 6px 0 0;
+}
+
+/* ── Mobile Grid (vertical 2-column grid, no horizontal scroll) ──────────── */
+.pj-cat-track {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 12px;
+  row-gap: 24px;
+}
+
+.pj-cat-slide {
+  display: contents;
+}
+
+.pj-cat-dots {
+  display: none;
+}
+
+/* ── Tile Link Wrapper ───────────────────────────────────────────────────── */
+.pj-cat-item {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none !important;
+  color: inherit;
+  cursor: pointer;
+}
+
+.pj-cat-item:focus-visible {
+  outline: 2px solid var(--pj-cat-maroon);
+  outline-offset: 4px;
+  border-radius: var(--pj-cat-radius);
+}
+
+/* ── Colored Silk Backdrop Card ──────────────────────────────────────────── */
+.pj-cat-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 0.85;
+  border-radius: var(--pj-cat-radius);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    var(--pj-tile-angle, 135deg),
+    var(--pj-cat-bg-start) 0%,
+    var(--pj-cat-bg-mid) 50%,
+    var(--pj-cat-bg-end) 100%
+  );
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Draped silk diagonal light streaks + optional top-left water-light shine */
+.pj-cat-card::before {
+  content: "";
+  position: absolute;
+  inset: -10%;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      115deg,
+      rgba(255, 255, 255, 0) 18%,
+      rgba(255, 255, 255, 0.14) 30%,
+      rgba(255, 255, 255, 0) 42%
+    ),
+    linear-gradient(
+      125deg,
+      rgba(255, 255, 255, 0) 54%,
+      rgba(255, 255, 255, 0.11) 66%,
+      rgba(0, 0, 0, 0.16) 80%
+    );
+  transition: transform 0.3s ease;
+}
+
+.pj-cat-card--shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 14% 12%,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(255, 255, 255, 0.06) 28%,
+    rgba(255, 255, 255, 0) 56%
+  );
+}
+
+/* Inline SVG feTurbulence fabric texture layer */
+.pj-cat-noise {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  opacity: 0.25;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+
+/* Transparent Product Cutout */
+.pj-cat-img {
+  position: relative;
+  z-index: 3;
+  width: 76%;
+  height: 76%;
+  object-fit: contain;
+  transform: rotate(var(--pj-tile-rot, 0deg));
+  filter: drop-shadow(8px 12px 8px rgba(0, 0, 0, 0.28));
+  transition: transform 0.3s ease;
+  pointer-events: none;
+}
+
+/* ── View All (8th Tile) ─────────────────────────────────────────────────── */
+.pj-cat-card--viewall {
+  background: #ffffff;
+  border: 1px solid var(--pj-cat-border);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  flex-direction: column;
+  text-align: center;
+  padding: 16px;
+}
+
+.pj-cat-card--viewall::before {
+  display: none;
+}
+
+.pj-cat-viewall-count {
+  font-family: var(--pj-cat-font-serif);
+  font-size: 38px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--pj-cat-maroon);
+  margin: 0;
+}
+
+.pj-cat-viewall-text {
+  font-family: var(--pj-cat-font-sans);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.35;
+  color: #4a4a4a;
+  margin: 8px 0 0;
+}
+
+/* ── Label Below Card ────────────────────────────────────────────────────── */
+.pj-cat-label {
+  font-family: var(--pj-cat-font-serif);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--pj-cat-ink);
+  text-align: center;
+  margin: 10px 0 0;
+  transition: color 0.3s ease;
+}
+
+/* ==========================================================================
+   TABLET (768px to 1023px): 3-column grid
+   ========================================================================== */
+@media (min-width: 768px) {
+  .pj-cat-section {
+    padding: 48px 24px 56px;
+  }
+
+  .pj-cat-header {
+    margin-bottom: 44px;
+  }
+
+  .pj-cat-title {
+    font-size: 34px;
+  }
+
+  .pj-cat-subtitle {
+    font-size: 17px;
+  }
+
+  /* Flatten carousel slides into a unified CSS Grid */
+  .pj-cat-track {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 20px;
+    row-gap: 44px;
+    overflow: visible;
+  }
+
+  .pj-cat-slide {
+    display: contents;
+  }
+
+  .pj-cat-dots {
+    display: none;
+  }
+
+  .pj-cat-card {
+    aspect-ratio: 0.82;
+  }
+
+  .pj-cat-img {
+    filter: drop-shadow(12px 16px 10px rgba(0, 0, 0, 0.3));
+  }
+
+  .pj-cat-viewall-count {
+    font-size: 44px;
+  }
+
+  .pj-cat-viewall-text {
+    font-size: 15px;
+  }
+
+  .pj-cat-label {
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    margin-top: 12px;
+  }
+}
+
+/* ==========================================================================
+   DESKTOP (1024px+): 4 columns x 2 rows, max-width 1200px
+   ========================================================================== */
+@media (min-width: 1024px) {
+  .pj-cat-section {
+    padding: 56px 20px 64px;
+  }
+
+  .pj-cat-header {
+    margin-bottom: 60px;
+  }
+
+  .pj-cat-title {
+    font-size: 40px;
+  }
+
+  .pj-cat-subtitle {
+    font-size: 20px;
+  }
+
+  .pj-cat-track {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 22px;
+    row-gap: 60px;
+  }
+
+  .pj-cat-img {
+    filter: drop-shadow(14px 20px 12px rgba(0, 0, 0, 0.3));
+  }
+
+  .pj-cat-viewall-count {
+    font-size: 48px;
+  }
+
+  .pj-cat-viewall-text {
+    font-size: 16px;
+  }
+
+  .pj-cat-label {
+    font-size: 15px;
+    margin-top: 14px;
+  }
+
+  /* Desktop hover interaction */
+  @media (hover: hover) {
+    .pj-cat-item:hover .pj-cat-card {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.18);
+    }
+
+    .pj-cat-item:hover .pj-cat-card::before {
+      transform: translate(6px, -4px);
+    }
+
+    .pj-cat-item:hover .pj-cat-img {
+      transform: rotate(var(--pj-tile-rot, 0deg)) scale(1.05);
+    }
+
+    .pj-cat-item:hover .pj-cat-label {
+      color: var(--pj-cat-maroon);
+    }
+  }
+}

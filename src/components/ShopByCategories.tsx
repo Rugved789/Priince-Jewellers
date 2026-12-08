@@ -21,60 +21,60 @@ const CATEGORY_TILES: CategoryTileConfig[] = [
     name: "Earrings",
     slug: "earrings",
     href: menuUrl("Earrings"),
-    image: "/site-assets/categories-cutout/earrings.webp",
+    image: "/site-assets/Find Your Perfect Match Section/Gold Filigree Earrings on Teal Velvet.png",
     gradientVariant: "130deg",
-    rotation: "-5deg",
+    rotation: "0deg",
     hasShine: true,
   },
   {
     name: "Finger Rings",
     slug: "finger-rings",
     href: menuUrl("Finger Rings"),
-    image: "/site-assets/categories-cutout/finger-rings-gold.webp?v=2",
+    image: "/site-assets/Find Your Perfect Match Section/Rose Gold Leaf Diamond Ring.png",
     gradientVariant: "138deg",
-    rotation: "4deg",
+    rotation: "0deg",
   },
   {
     name: "Pendants",
     slug: "pendants",
     href: menuUrl("Pendants"),
-    image: "/site-assets/categories-cutout/pendants-gold.webp?v=2",
+    image: "/site-assets/Find Your Perfect Match Section/Diamond Floral Swirl Pendant on Teal Velvet.png",
     gradientVariant: "126deg",
-    rotation: "-3deg",
+    rotation: "0deg",
     hasShine: true,
   },
   {
     name: "Mangalsutra",
     slug: "mangalsutra",
     href: menuUrl("Mangalsutra"),
-    image: "/site-assets/categories-cutout/mangalsutra.webp",
+    image: "/site-assets/Find Your Perfect Match Section/Elegant Gold Lotus Mangalsutra on Teal.png",
     gradientVariant: "142deg",
-    rotation: "3deg",
+    rotation: "0deg",
   },
   {
     name: "Bracelets",
     slug: "bracelets",
     href: menuUrl("Bracelets"),
-    image: "/site-assets/categories-cutout/bracelets.webp",
+    image: "/site-assets/Find Your Perfect Match Section/Elegant Infinity Gold Bracelet on Teal Texture.png",
     gradientVariant: "134deg",
-    rotation: "-6deg",
+    rotation: "0deg",
     hasShine: true,
   },
   {
     name: "Bangles",
     slug: "bangles",
     href: menuUrl("Bangles"),
-    image: "/site-assets/categories-cutout/bangles.webp",
+    image: "/site-assets/Find Your Perfect Match Section/Floral Diamond Gold Bangle Set.png",
     gradientVariant: "128deg",
-    rotation: "5deg",
+    rotation: "0deg",
   },
   {
     name: "Chains",
     slug: "chains",
     href: menuUrl("Chains"),
-    image: "/site-assets/categories-cutout/chains.webp",
+    image: "/site-assets/Find Your Perfect Match Section/Lustrous Gold Chains on Teal Velvet.png",
     gradientVariant: "140deg",
-    rotation: "-4deg",
+    rotation: "0deg",
     hasShine: true,
   },
 ];
@@ -95,22 +95,18 @@ export function ShopByCategories() {
   const renderProductTile = (item: CategoryTileConfig) => (
     <a key={item.slug} href={item.href} className="pj-cat-item">
       <div
-        className={`pj-cat-card${item.hasShine ? " pj-cat-card--shine" : ""}`}
+        className="pj-cat-card"
         style={
           {
             "--pj-tile-angle": item.gradientVariant,
-            "--pj-tile-rot": item.rotation,
           } as CSSProperties
         }
       >
-        <svg className="pj-cat-noise" aria-hidden="true">
-          <rect width="100%" height="100%" filter="url(#pj-cat-silk-noise)" />
-        </svg>
         <img
           src={item.image}
           alt={item.name}
           width={600}
-          height={600}
+          height={750}
           loading="lazy"
           className="pj-cat-img"
         />

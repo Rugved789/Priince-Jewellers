@@ -23,48 +23,48 @@ export interface CollectionTileConfig {
 // Single source of truth for the 3 Priince Jewellers Collections tiles
 export const COLLECTIONS: CollectionTileConfig[] = [
   {
-    id: "diamond-rings",
-    title: "Diamond Rings",
+    id: "under-50k",
+    title: "Under 50k",
     titleStyle: "normal",
-    slug: "diamond-rings",
-    image: "/site-assets/collections/diamond-rings-cutout.webp",
-    href: menuUrl("banner"),
+    slug: "under-50k",
+    image: "/site-assets/Priince Jewellers Collections Section/Under 50k Floral Diamond Pendant.png",
+    href: menuUrl("Under 50K"),
     theme: "teal",
     objectPosition: "center",
-    rotation: "-3deg",
-    alt: "Pear-shaped diamond halo ring crafted in 18k yellow gold",
-    width: 977,
-    height: 698,
+    rotation: "0deg",
+    alt: "Under 50k floral diamond pendant on gold chain",
+    width: 1000,
+    height: 1200,
     layout: "tall",
   },
   {
-    id: "stacked-rings",
-    title: "Stacked Rings",
+    id: "elegant-floral-studs",
+    title: "Elegant Floral Studs",
     titleStyle: "normal",
-    slug: "stacked-rings",
-    image: "/site-assets/collections/stacked-rings-cutout.webp",
-    href: menuUrl("banner"),
+    slug: "elegant-floral-studs",
+    image: "/site-assets/Priince Jewellers Collections Section/Elegant Floral Gold Studs.png",
+    href: menuUrl("Earrings"),
     theme: "cream",
     objectPosition: "center",
-    rotation: "3deg",
-    alt: "Layered three-band yellow gold and diamond stackable ring",
-    width: 917,
-    height: 472,
+    rotation: "0deg",
+    alt: "Elegant floral gold and diamond stud earrings",
+    width: 1200,
+    height: 700,
     layout: "wide",
   },
   {
-    id: "gold-bracelets",
-    title: "Gold Bracelets",
+    id: "gold-bangles",
+    title: "Gold Bangles",
     titleStyle: "italic",
-    slug: "gold-bracelets",
-    image: "/site-assets/collections/gold-bracelets-cutout.webp",
-    href: menuUrl("banner"),
+    slug: "gold-bangles",
+    image: "/site-assets/Priince Jewellers Collections Section/Elegant Gold Bangles Advertisement.png",
+    href: menuUrl("Bangles"),
     theme: "forest",
     objectPosition: "center",
-    rotation: "-2deg",
-    alt: "Ornate handcrafted yellow gold link bracelet",
-    width: 1000,
-    height: 626,
+    rotation: "0deg",
+    alt: "Elegant handcrafted gold bangles",
+    width: 1200,
+    height: 700,
     layout: "wide",
   },
 ];
@@ -89,36 +89,11 @@ export function CollectionsSection() {
             <a
               key={item.id}
               href={item.href}
+              aria-label={item.title}
               className={`pj-col-tile pj-col-tile--${item.layout} pj-col-tile--${item.theme}`}
               data-collection-slug={item.slug}
             >
-              {/* Themed spotlight / diagonal streaks */}
-              <span className="pj-col-scene" aria-hidden="true" />
-
-              {/* Subtle fine fabric grain for the teal scene */}
-              {item.theme === "teal" && (
-                <svg
-                  className="pj-col-texture"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <filter id={`pj-col-fabric-${item.id}`}>
-                    <feTurbulence
-                      type="fractalNoise"
-                      baseFrequency="0.9"
-                      numOctaves="2"
-                      stitchTiles="stitch"
-                    />
-                  </filter>
-                  <rect
-                    width="100%"
-                    height="100%"
-                    filter={`url(#pj-col-fabric-${item.id})`}
-                  />
-                </svg>
-              )}
-
-              {/* Transparent product cutout with cast shadow */}
+              {/* Full-bleed collection banner image */}
               <span className="pj-col-media" style={mediaStyle}>
                 <img
                   src={item.image}
@@ -131,17 +106,8 @@ export function CollectionsSection() {
                 />
               </span>
 
-              {/* Inset vignette */}
+              {/* Subtle inset vignette */}
               <span className="pj-col-vignette" aria-hidden="true" />
-
-              {/* Overlay title */}
-              <span
-                className={`pj-col-label${
-                  item.titleStyle === "italic" ? " pj-col-label--italic" : ""
-                }`}
-              >
-                {item.title}
-              </span>
             </a>
           );
         })}

@@ -75,54 +75,21 @@
   color: var(--pj-white) !important;
   text-decoration: none;
   cursor: pointer;
-  transition: color var(--pj-transition), filter var(--pj-transition);
+  transition: opacity var(--pj-transition), transform var(--pj-transition);
 }
 
-.pj-footer-logo-svg {
-  width: 132px;
-  height: auto;
-  display: block;
+.pj-footer-logo-link:hover {
+  opacity: 0.9;
+  transform: scale(1.02);
 }
 
-.pj-footer-logo-lockup {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  text-align: center;
-}
-
+/* New WebP logo with transparency - blends with maroon background */
 .pj-footer-logo-img {
-  width: 58px;
+  max-width: 80px;
+  width: 100%;
   height: auto;
   display: block;
   object-fit: contain;
-}
-
-.pj-footer-logo-text {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-}
-
-.pj-footer-logo-name {
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 20px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  line-height: 1.1;
-  color: #ffffff !important;
-}
-
-.pj-footer-logo-unit {
-  font-family: "Inter", sans-serif;
-  font-size: 9px;
-  font-weight: 400;
-  letter-spacing: 0.24em;
-  line-height: 1.2;
-  opacity: 0.85;
-  color: #ffffff !important;
 }
 
 /* ── 4-Column Top Grid (Mobile: 2-col links + full-width contact) ────────── */
@@ -152,7 +119,7 @@
 .pj-footer-heading {
   font-family: var(--pj-font-serif);
   font-weight: 600;
-  font-size: 19px;
+  font-size: 22px;
   line-height: 1.25;
   color: var(--pj-white) !important;
   margin: 0 0 14px;
@@ -180,7 +147,7 @@
   margin-block: -5px;
   padding-block: 5px;
   font-family: var(--pj-font-sans);
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 400;
   line-height: 1.35;
   color: var(--pj-white) !important;
@@ -252,7 +219,7 @@
 
 .pj-footer-social-row .pj-footer-heading {
   margin: 0;
-  font-size: 20px;
+  font-size: 22px;
 }
 
 .pj-footer-social-list {
@@ -321,7 +288,7 @@
 
 .pj-footer-copyright {
   margin: 0;
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 400;
   color: var(--pj-white) !important;
 }
@@ -341,7 +308,7 @@
   align-items: center;
   min-height: 44px;
   margin-block: -10px;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 400;
   color: var(--pj-white) !important;
   text-decoration: none !important;
@@ -399,8 +366,8 @@
     margin-bottom: 36px;
   }
 
-  .pj-footer-logo-svg {
-    width: 145px;
+  .pj-footer-logo-img {
+    max-width: 100px;
   }
 
   .pj-footer-grid {
@@ -454,8 +421,8 @@
     margin-bottom: 44px;
   }
 
-  .pj-footer-logo-svg {
-    width: 240px;
+  .pj-footer-logo-img {
+    max-width: 120px;
   }
 
   .pj-footer-grid {
@@ -485,12 +452,12 @@
   }
 
   .pj-footer-heading {
-    font-size: 21px;
+    font-size: 24px;
     margin-bottom: 18px;
   }
 
   .pj-footer-social-row .pj-footer-heading {
-    font-size: 21px;
+    font-size: 24px;
   }
 
   .pj-footer-list li {
@@ -501,7 +468,7 @@
     min-height: 20px;
     margin-block: 0;
     padding-block: 0;
-    font-size: 13.5px;
+    font-size: 17px;
     line-height: 1.4;
   }
 
@@ -545,13 +512,13 @@
   }
 
   .pj-footer-copyright {
-    font-size: 13.5px;
+    font-size: 17px;
   }
 
   .pj-footer-legal-link {
     min-height: 20px;
     margin-block: 0;
-    font-size: 12.5px;
+    font-size: 16px;
   }
 }
 

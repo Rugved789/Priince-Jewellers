@@ -30,9 +30,9 @@ export const FOOTER_CONFIG = {
   /** Replace with "/assets/logo-white.svg" if using an external SVG file */
   logoPathComment: "/assets/logo-white.svg",
   /** Replace with your real toll-free number */
-  tollFreeNumber: "1800-266-0123",
+  tollFreeNumber: "+91 96518 04444",
   /** Replace with your real WhatsApp number */
-  whatsappNumber: "+91 7709 154 907",
+  whatsappNumber: "+91 96518 04444",
   /** Floating chat widget */
   chatPrompt: "How can I help you?",
   /** Replace with "/assets/agent.png" when your own image is in public/assets/ */
@@ -59,23 +59,20 @@ export const FOOTER_CONFIG = {
     // ── Column 4: Contact & Chat ────────────────────────────────────────────
     {
       id: "toll-free",
-      label: "1800-266-0123",
-      // Switch to "tel:18002660123" when ready
-      href: "#",
+      label: "+91 96518 04444",
+      href: "tel:+919651804444",
       group: "contact",
     },
     {
       id: "whatsapp-number",
-      label: "+91 7709 154 907",
-      // Switch to "https://wa.me/917709154907" when ready
-      href: "#",
+      label: "+91 96518 04444",
+      href: "https://wa.me/919651804444",
       group: "chat",
     },
     {
       id: "chat-whatsapp",
       label: "Chat on WhatsApp",
-      // Switch to "https://wa.me/917709154907" when ready
-      href: "#",
+      href: "https://wa.me/919651804444",
       group: "chat",
     },
     {

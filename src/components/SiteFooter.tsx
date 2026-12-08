@@ -2,7 +2,6 @@ import type { MouseEvent } from "react";
 import { FOOTER_CONFIG, type FooterLinkItem } from "@/config/footerConfig";
 import {
   AmexLogoSvg,
-  BrandWhiteLogo,
   ChatBubblesIcon,
   DinersClubLogoSvg,
   EmailComposeIcon,
@@ -104,16 +103,20 @@ export function SiteFooter() {
     <div className="pj-footer-shell">
       <footer className="pj-footer-card" aria-label="Site footer">
         <div className="pj-footer-inner">
-          {/* Top-left pure white brand logo */}
+          {/* Top-left brand logo */}
           <div className="pj-footer-brand">
             <a
-              href="#"
-              onClick={handleFooterClick}
+              href="/"
               className="pj-footer-logo-link"
               aria-label={`${FOOTER_CONFIG.companyName} home`}
             >
-              {/* Pure white currentColor SVG logo (swap to <img src="/assets/logo-white.svg" /> if desired) */}
-              <BrandWhiteLogo companyName={FOOTER_CONFIG.companyName} />
+              <img 
+                src="/site-assets/footer-logo.webp" 
+                alt="Priince Jewellers - A Unit of SBSKK"
+                className="pj-footer-logo-img"
+                width="200"
+                height="88"
+              />
             </a>
           </div>
 

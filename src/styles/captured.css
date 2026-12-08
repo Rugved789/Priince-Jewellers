@@ -16938,20 +16938,20 @@ header .bottomHeader { margin-top: 77px !important; }
     outline-offset: 2px !important;
   }
   .hp-tq-pillars-outer .aspect-one {
-    aspect-ratio: 1 / 1.35 !important;
+    aspect-ratio: 16 / 11 !important;
     width: 100% !important;
     height: auto !important;
     object-fit: cover !important;
-    object-position: 50% 32% !important;
+    object-position: center !important;
     display: block !important;
     border-radius: 12px !important;
   }
   .hp-tq-pillars-outer .aspect-two {
-    aspect-ratio: 1 / 1 !important;
+    aspect-ratio: 16 / 9.5 !important;
     width: 100% !important;
     height: auto !important;
     object-fit: cover !important;
-    object-position: 50% 42% !important;
+    object-position: center !important;
     display: block !important;
     border-radius: 12px !important;
   }
@@ -16986,30 +16986,37 @@ header .bottomHeader { margin-top: 77px !important; }
   }
 }
 
-/* Priince Jewellers World – fit full jewellery images cleanly on tablet & desktop (768px+) */
+/* Priince Jewellers World – fit full-bleed landscape banners cleanly on tablet & desktop (768px+) */
 @media (min-width: 768px) {
-  .homepage-tanishq-pillars .hp-tq-pillars-outer .aspect-one,
-  .homepage-tanishq-pillars .hp-tq-pillars-outer .aspect-two {
-    object-fit: contain !important;
+  .homepage-tanishq-pillars .hp-tq-pillars-outer .aspect-one {
+    aspect-ratio: 16 / 10.5 !important;
+    object-fit: cover !important;
     object-position: center !important;
-    background: #ffffff !important;
-    padding: 10px 10px 26px !important;
-    box-sizing: border-box !important;
+    padding: 0 !important;
+  }
+  .homepage-tanishq-pillars .hp-tq-pillars-outer .aspect-two {
+    aspect-ratio: 16 / 9 !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    padding: 0 !important;
   }
 }
 
-/* Priince Jewellers World – slightly more compact boxes on desktop (1024px+) */
+/* Priince Jewellers World – larger full-width showcase on desktop (1024px+) */
 @media (min-width: 1024px) {
+  .homepage-tanishq-pillars .container {
+    max-width: 1360px !important;
+  }
   .homepage-tanishq-pillars .hp-tq-pillars-outer {
-    max-width: 960px !important;
+    max-width: 1320px !important;
     margin: 0 auto !important;
-    gap: 12px !important;
+    gap: 16px !important;
   }
   .homepage-tanishq-pillars .hp-tq-pillars-inner-two,
   .homepage-tanishq-pillars .hp-tq-pillars-inner-three {
     flex: 1 1 0 !important;
     min-width: 0 !important;
-    gap: 12px !important;
+    gap: 16px !important;
   }
 }
 

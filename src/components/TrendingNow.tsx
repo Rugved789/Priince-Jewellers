@@ -19,23 +19,23 @@ const TRENDING_ITEMS: TrendingItem[] = [
   {
     name: "Auspicious Occasion",
     slug: "Auspicious Occasion",
-    image: "/site-assets/trending/auspicious-occasion-cutout.webp",
+    image: "/site-assets/Trending Now Section/4ee1dcb7-5a2c-48cd-b70e-63131fee4b91.png",
     theme: "teal",
-    rotation: -4,
+    rotation: 0,
   },
   {
     name: "Gifting Jewellery",
     slug: "Gifting Jewellery",
-    image: "/site-assets/trending/gifting-jewellery-cutout.webp",
+    image: "/site-assets/Trending Now Section/Maroon Jewelry Box with Gold PJ Emblem.png",
     theme: "teal",
-    rotation: 3,
+    rotation: 0,
   },
   {
     name: "Origami Edit",
     slug: "Origami Edit",
-    image: "/site-assets/trending/origami-edit-cutout.webp",
+    image: "/site-assets/Trending Now Section/Origami Swan Rose Gold Jewelry Display.png",
     theme: "teal",
-    rotation: -5,
+    rotation: 0,
   },
 ];
 
@@ -64,32 +64,19 @@ function TrendingCard({ item }: { item: TrendingItem }) {
       className="pj-trending-card group"
       style={{ ["--card-gradient" as any]: gradient }}
     >
-      {/* Card background: gradient + spotlight + texture + vignette */}
+      {/* Card image scene */}
       <div className="pj-trending-card__scene">
-        {/* Base gradient */}
-        <div className="pj-trending-card__gradient" />
-        {/* Spotlight */}
-        <div className="pj-trending-card__spotlight" />
-        {/* Fabric texture (SVG noise) */}
-        <svg className="pj-trending-card__texture">
-          <filter id={`texture-${item.theme}`}>
-            <feTurbulence baseFrequency="0.008" numOctaves="4" seed="2" />
-            <feColorMatrix type="saturate" values="0" />
-          </filter>
-          <rect width="100%" height="100%" filter={`url(#texture-${item.theme})`} />
-        </svg>
-        {/* Vignette overlay */}
-        <div className="pj-trending-card__vignette" />
-        {/* Product image */}
+        {/* Full-bleed product image */}
         <img
           src={item.image}
           alt={item.name}
-          width={280}
-          height={280}
+          width={600}
+          height={750}
           loading="lazy"
           className="pj-trending-card__product"
-          style={{ ["--product-rotation" as any]: `${item.rotation}deg` }}
         />
+        {/* Vignette overlay */}
+        <div className="pj-trending-card__vignette" />
       </div>
       {/* Label below card */}
       <p className="pj-trending-card__label">{item.name}</p>
@@ -176,9 +163,9 @@ export function TrendingNow() {
         }
         
         .pj-trending__container {
-          max-width: 1200px;
+          max-width: 1360px;
           margin: 0 auto;
-          padding: 0 16px;
+          padding: 0 20px;
         }
 
         /* ─── Section Header ────────────────────────────────────────────── */
@@ -243,7 +230,7 @@ export function TrendingNow() {
           }
           
           .pj-trending-card {
-            flex: 0 0 72%;
+            flex: 0 0 82%;
             scroll-snap-align: start;
           }
         }
@@ -262,7 +249,7 @@ export function TrendingNow() {
         @media (min-width: 1024px) {
           .pj-trending__grid {
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 300px));
+            grid-template-columns: repeat(3, minmax(0, 420px));
             justify-content: center;
             column-gap: var(--pj-trend-gap);
             row-gap: var(--pj-trend-row-gap);
@@ -307,7 +294,7 @@ export function TrendingNow() {
             box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
           }
           .pj-trending-card:hover .pj-trending-card__product {
-            transform: translate(-50%, -55%) scale(1.05) rotate(var(--product-rotation));
+            transform: scale(1.04);
           }
           .pj-trending-card:hover .pj-trending-card__spotlight {
             opacity: 0.35;
@@ -317,67 +304,34 @@ export function TrendingNow() {
           }
         }
 
-        /* ─── Card Scene (gradient background container) ────────────────── */
+        /* ─── Card Scene (full-bleed image container) ───────────────────── */
         .pj-trending-card__scene {
           position: relative;
-          aspect-ratio: 0.72;
+          aspect-ratio: 0.78;
           border-radius: 12px;
           overflow: hidden;
           box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
           transition: box-shadow 0.3s ease, transform 0.2s ease;
         }
 
-        /* Base gradient */
-        .pj-trending-card__gradient {
-          position: absolute;
-          inset: 0;
-          background: var(--card-gradient);
-        }
-
-        /* Spotlight (soft lighting effect behind product) */
-        .pj-trending-card__spotlight {
-          position: absolute;
-          inset: 0;
-          background: radial-gradient(
-            circle at 50% 35%,
-            rgba(255, 235, 180, 0.28) 0%,
-            transparent 60%
-          );
-          opacity: 0.28;
-          transition: opacity 0.3s ease;
-        }
-
-        /* Fabric texture (SVG noise overlay) */
-        .pj-trending-card__texture {
-          position: absolute;
-          inset: 0;
-          width: 100%;
-          height: 100%;
-          opacity: 0.2;
-          mix-blend-mode: soft-light;
-          pointer-events: none;
-        }
-
         /* Vignette (edge darkening) */
         .pj-trending-card__vignette {
           position: absolute;
           inset: 0;
-          box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.35);
+          box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.22);
           pointer-events: none;
+          z-index: 2;
         }
 
-        /* Product image (transparent cutout) */
+        /* Product image (full-bleed) */
         .pj-trending-card__product {
-          position: absolute;
-          top: 50%;
-          left: 50%;
-          transform: translate(-50%, -55%) rotate(var(--product-rotation));
-          width: 74%;
-          max-height: 76%;
-          height: auto;
-          object-fit: contain;
-          filter: drop-shadow(10px 18px 14px rgba(0, 0, 0, 0.45));
-          transition: transform 0.3s ease;
+          position: relative;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          object-position: center;
+          display: block;
+          transition: transform 0.35s ease;
           z-index: 1;
         }
 
@@ -396,7 +350,7 @@ export function TrendingNow() {
             transform: none !important;
           }
           .pj-trending-card:hover .pj-trending-card__product {
-            transform: translate(-50%, -55%) rotate(var(--product-rotation)) !important;
+            transform: none !important;
           }
         }
 

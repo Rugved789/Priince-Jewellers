@@ -29,7 +29,7 @@ export function NewArrivals() {
           </div>
 
           <img
-            src="/site-assets/trending/gifting-jewellery-cutout.webp"
+            src="/site-assets/Diamond Rings/Twin Gold Halo Diamond Rings.png"
             alt="New Arrival Diamond Rings"
             width={718}
             height={720}
@@ -45,10 +45,10 @@ export function NewArrivals() {
           <a className="pj-arrivals__card" href={menuUrl("Silver Idols")}>
             <div className="pj-arrivals__scene pj-arrivals__scene--crimson">
               <img
-                src="/site-assets/Silver/silver_idol.jpg"
+                src="/site-assets/New Arrivals/Silver Krishna and Hanuman Shrine.png"
                 alt="Silver Idols"
-                width={447}
-                height={447}
+                width={1200}
+                height={675}
                 loading="lazy"
                 className="pj-arrivals__card-img pj-arrivals__card-img--cover"
               />
@@ -56,17 +56,16 @@ export function NewArrivals() {
             </div>
           </a>
 
-          <a className="pj-arrivals__card" href={menuUrl("Station Mangalsutra")}>
+          <a className="pj-arrivals__card" href={menuUrl("Station Mangalsutra")} aria-label="Station Mangalsutra">
             <div className="pj-arrivals__scene pj-arrivals__scene--silk">
               <img
-                src="/site-assets/categories-cutout/mangalsutra.webp"
+                src="/site-assets/New Arrivals/Elegant Station Mangalsutra Display.png"
                 alt="Station Mangalsutra"
-                width={472}
-                height={720}
+                width={1200}
+                height={675}
                 loading="lazy"
-                className="pj-arrivals__card-img pj-arrivals__card-img--chain"
+                className="pj-arrivals__card-img pj-arrivals__card-img--cover"
               />
-              <p className="pj-arrivals__card-label">Station Mangalsutra</p>
             </div>
           </a>
         </div>

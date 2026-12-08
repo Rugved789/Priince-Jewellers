@@ -99,8 +99,8 @@
   width: 190px;
   height: auto;
   object-fit: contain;
-  mix-blend-mode: multiply;
   opacity: 0.96;
+  filter: drop-shadow(8px 16px 14px rgba(0, 0, 0, 0.32));
   pointer-events: none;
   z-index: 1;
 }

@@ -29,10 +29,10 @@ export function NewArrivals() {
           </div>
 
           <img
-            src="/site-assets/Diamond Rings/Twin Gold Halo Diamond Rings.png"
+            src="/site-assets/New Arrivals/hero-diamond-rings-cutout.png"
             alt="New Arrival Diamond Rings"
-            width={718}
-            height={720}
+            width={1254}
+            height={1254}
             loading="lazy"
             className="pj-arrivals__hero-rings"
           />

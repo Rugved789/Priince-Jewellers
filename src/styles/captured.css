@@ -16733,12 +16733,29 @@ header .bottomHeader { margin-top: 77px !important; }
 .three-image-layout-main-container .heading-section {
   margin: 28px 0 20px !important;
 }
+.three-image-layout-main-container .container {
+  max-width: 1340px !important;
+}
 .pj-trending-layout {
-  height: 385px !important;
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 18px !important;
+  height: auto !important;
+}
+.pj-trending-layout > a {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  height: auto !important;
 }
 .pj-trending-layout .layout-image {
-  object-fit: contain !important;
-  background: #ffffff !important;
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 1 / 1.04 !important;
+  object-fit: cover !important;
+  object-position: center top !important;
+  border-radius: 12px !important;
+  display: block !important;
 }
 @media (max-width: 1023.98px) {
   .three-image-layout-main-container .image-layout-main-container.mobileSlider.pj-trending-layout,
@@ -16761,9 +16778,10 @@ header .bottomHeader { margin-top: 77px !important; }
   .three-image-layout-main-container .image-layout-main-container.mobileSlider.pj-trending-layout .layout-image,
   .pj-trending-layout .layout-image {
     width: 100% !important;
-    height: 240px !important;
-    object-fit: contain !important;
-    background: #ffffff !important;
+    height: auto !important;
+    aspect-ratio: 1 / 1.04 !important;
+    object-fit: cover !important;
+    object-position: center top !important;
     border-radius: 12px !important;
     display: block !important;
   }
@@ -16792,10 +16810,11 @@ header .bottomHeader { margin-top: 77px !important; }
   }
   .three-image-layout-main-container .image-layout-main-container.mobileSlider.pj-trending-layout .layout-image,
   .image-layout-main-container.pj-trending-layout .layout-image {
-    object-fit: contain !important;
-    background: #ffffff !important;
+    object-fit: cover !important;
+    object-position: center top !important;
     width: 100% !important;
-    height: 210px !important;
+    height: auto !important;
+    aspect-ratio: 1 / 1 !important;
     border-radius: 10px !important;
     display: block !important;
   }

@@ -2,7 +2,6 @@ import { useStoreInfo } from "./StoreProvider";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { MapPin, Menu, Search, ShoppingBag } from "lucide-react";
 import { useState, type FormEvent } from "react";
-import brandLogo from "@/assets/priince-jewellers-logo.png";
 import { useCart } from "@/lib/cart";
 import { STORE } from "@/lib/store-info";
 
@@ -25,7 +24,7 @@ export function SiteHeader({ onToggleMenu }: { onToggleMenu?: () => void }) {
           </button>
         )}
         <Link to="/" className="flex shrink-0 items-center gap-2" aria-label="Priince Jewellers home">
-          <img src={brandLogo} alt="Priince Jewellers, A Unit Of SBSKK" width={56} height={56} className="h-11 w-11 rounded object-contain md:h-14 md:w-14 pj-header-logo" />
+          <img src="/site-assets/Header-logo.webp" alt="Priince Jewellers, A Unit Of SBSKK" width={56} height={56} className="h-11 w-11 object-contain md:h-14 md:w-14 pj-header-logo" />
           <span className="leading-tight">
             <span className="block text-sm font-bold text-site-import-primary md:text-base">{STORE.name}</span>
             <span className="hidden text-[11px] uppercase tracking-widest text-site-import-muted-foreground sm:block">{STORE.unit}</span>
@@ -53,7 +52,7 @@ export function SiteHeader({ onToggleMenu }: { onToggleMenu?: () => void }) {
           </Link>
         </div>
       </div>
-      <style>{".pj-header{flex-wrap:wrap}.pj-header>div{flex-wrap:wrap}@media(min-width:768px){.pj-header>div{flex-wrap:nowrap}}.pj-header-logo{mix-blend-mode:multiply;background:white !important;filter:contrast(1.2) brightness(1.1);border-radius:50%;padding:2px}"}</style>
+      <style>{".pj-header{flex-wrap:wrap}.pj-header>div{flex-wrap:wrap}@media(min-width:768px){.pj-header>div{flex-wrap:nowrap}}.pj-header-logo{object-fit:contain}"}</style>
     </header>
   );
 }

@@ -1,0 +1,7 @@
+INSERT INTO public.products(slug,name,category,metal,price,weight,image,description) VALUES
+('lotus-gold-mangalsutra','Lotus Gold Mangalsutra','Mangalsutra','Gold',64500,'9.4 g','/site-assets/Find Your Perfect Match Section/Elegant Gold Lotus Mangalsutra on Teal.png','Traditional 22KT gold lotus mangalsutra with fine black beads and diamond accents for daily and bridal wear.'),
+('floral-diamond-gold-bangles','Floral Diamond Gold Bangles','Bangles','Gold',142000,'24.5 g','/site-assets/Find Your Perfect Match Section/Floral Diamond Gold Bangle Set.png','Handcrafted 22KT gold floral diamond bangles designed for weddings and festive occasions.'),
+('lustrous-gold-chain','Lustrous Gold Chain','Chains','Gold',46800,'8.2 g','/site-assets/Find Your Perfect Match Section/Lustrous Gold Chains on Teal Velvet.png','Polished 22KT gold layered link chain crafted for men and women daily styling.'),
+('floral-diamond-nose-pin','Floral Diamond Nose Pin','Nose Pins','Diamond',14500,'0.8 g','/site-assets/Find Your Perfect Match Section/Diamond Floral Swirl Pendant on Teal Velvet.png','Delicate 18KT gold and diamond floral nose pin for everyday elegance.'),
+('silver-krishna-hanuman-idols','Silver Krishna & Hanuman Idols','Silver','Silver',18500,'120 g','/site-assets/New Arrivals/Silver Krishna and Hanuman Shrine.png','Pure hallmarked 999 silver Krishna and Hanuman idols crafted for auspicious gifting and home shrines.')
+ON CONFLICT (slug) DO NOTHING;

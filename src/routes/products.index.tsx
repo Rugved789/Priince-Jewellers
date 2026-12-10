@@ -6,16 +6,30 @@ import { ProductActions } from "@/components/ProductActions";
 import { filterProducts, paginate } from "@/lib/products";
 import { formatPrice } from "@/lib/store-info";
 
-type Search = { q: string; category: string; metal: string; sort: string; page: number };
+type Search = {
+  q: string;
+  category: string;
+  metal: string;
+  minPrice?: number;
+  maxPrice?: number;
+  sort: string;
+  page: number;
+};
 
 export const Route = createFileRoute("/products/")({
-  validateSearch: (s: Record<string, unknown>): Search => ({
-    q: typeof s["q"] === "string" ? s["q"] : "",
-    category: typeof s["category"] === "string" ? s["category"] : "",
-    metal: typeof s["metal"] === "string" ? s["metal"] : "",
-    sort: typeof s["sort"] === "string" ? s["sort"] : "",
-    page: Number(s["page"]) > 0 ? Math.floor(Number(s["page"])) : 1,
-  }),
+  validateSearch: (s: Record<string, unknown>): Search => {
+    const minPrice = Number(s["minPrice"]) > 0 ? Math.floor(Number(s["minPrice"])) : 0;
+    const maxPrice = Number(s["maxPrice"]) > 0 ? Math.floor(Number(s["maxPrice"])) : 0;
+    return {
+      q: typeof s["q"] === "string" ? s["q"] : "",
+      category: typeof s["category"] === "string" ? s["category"] : "",
+      metal: typeof s["metal"] === "string" ? s["metal"] : "",
+      ...(minPrice > 0 ? { minPrice } : {}),
+      ...(maxPrice > 0 ? { maxPrice } : {}),
+      sort: typeof s["sort"] === "string" ? s["sort"] : "",
+      page: Number(s["page"]) > 0 ? Math.floor(Number(s["page"])) : 1,
+    };
+  },
   head: () => ({
     meta: [
       { title: "Shop Jewellery | Priince Jewellers" },
@@ -30,10 +44,15 @@ export const Route = createFileRoute("/products/")({
 });
 
 const PRICE_OPTIONS = [
-  { label: "Any price", value: 0 },
-  { label: "Under ₹30,000", value: 30000 },
-  { label: "Under ₹50,000", value: 50000 },
-  { label: "Under ₹1,00,000", value: 100000 },
+  { key: "0-0", label: "Any price", minPrice: 0, maxPrice: 0 },
+  { key: "0-10000", label: "Under ₹10,000", minPrice: 0, maxPrice: 10000 },
+  { key: "0-25000", label: "Under ₹25,000", minPrice: 0, maxPrice: 25000 },
+  { key: "0-30000", label: "Under ₹30,000", minPrice: 0, maxPrice: 30000 },
+  { key: "0-50000", label: "Under ₹50,000", minPrice: 0, maxPrice: 50000 },
+  { key: "25000-50000", label: "₹25,000 – ₹50,000", minPrice: 25000, maxPrice: 50000 },
+  { key: "50000-100000", label: "₹50,000 – ₹1,00,000", minPrice: 50000, maxPrice: 100000 },
+  { key: "0-100000", label: "Under ₹1,00,000", minPrice: 0, maxPrice: 100000 },
+  { key: "100000-0", label: "₹1,00,000 & Above", minPrice: 100000, maxPrice: 0 },
 ];
 
 /** Deterministically shuffles a copy of an array using a seed so SSR and client produce the same order. */
@@ -70,30 +89,57 @@ function ProductCard({ p }: { p: ReturnType<typeof useStore>["products"][number]
 
 function ProductsPage() {
   const { products } = useStore();
-  const categories = Array.from(new Set(products.map(p => p.category)));
-  const metals = Array.from(new Set(products.map(p => p.metal)));
   const search = Route.useSearch();
   const navigate = useNavigate({ from: "/products/" });
-  const [maxPrice, setMaxPrice] = useState(0);
+
+  const categories = useMemo(() => {
+    const list = Array.from(new Set(products.map((p) => p.category)));
+    if (search.category && !list.includes(search.category)) list.push(search.category);
+    return list;
+  }, [products, search.category]);
+
+  const metals = useMemo(() => {
+    const list = Array.from(new Set(products.map((p) => p.metal)));
+    if (search.metal && !list.includes(search.metal)) list.push(search.metal);
+    return list;
+  }, [products, search.metal]);
+
   const [q, setQ] = useState(search.q);
   useEffect(() => setQ(search.q), [search.q]);
+
+  const minPrice = search.minPrice ?? 0;
+  const maxPrice = search.maxPrice ?? 0;
+
+  const priceKey = `${minPrice}-${maxPrice}`;
+  const priceOptions = useMemo(() => {
+    if (PRICE_OPTIONS.some((o) => o.key === priceKey)) return PRICE_OPTIONS;
+    const label =
+      minPrice && maxPrice
+        ? `${formatPrice(minPrice)} – ${formatPrice(maxPrice)}`
+        : maxPrice
+          ? `Under ${formatPrice(maxPrice)}`
+          : `${formatPrice(minPrice)} & Above`;
+    return [...PRICE_OPTIONS, { key: priceKey, label, minPrice, maxPrice }];
+  }, [priceKey, minPrice, maxPrice]);
 
   const update = (patch: Partial<Search>) =>
     navigate({ search: (prev) => ({ ...prev, page: 1, ...patch }) });
 
-  const results = filterProducts(products, { ...search, maxPrice });
+  const results = filterProducts(products, { ...search, minPrice, maxPrice });
   const { items, pages, current } = paginate(results, search.page);
 
   // Recommended products: shown only when there are no matching results.
-  // Pick up to 6 random products from the full catalog, excluding nothing (they can't duplicate since there are no results).
   const recommended = useMemo(() => {
     if (results.length > 0) return [];
-    // Use a seed based on the search query so it's stable across renders for the same query
-    const seed = search.q.split("").reduce((acc, c) => acc + c.charCodeAt(0), 42);
+    const seed = `${search.q}|${search.category}|${search.metal}|${minPrice}|${maxPrice}`
+      .split("")
+      .reduce((acc, c) => acc + c.charCodeAt(0), 42);
     return seededShuffle(products, seed).slice(0, 6);
-  }, [results.length, products, search.q]);
+  }, [results.length, products, search.q, search.category, search.metal, minPrice, maxPrice]);
 
-  const hasActiveFilter = search.q || search.category || search.metal || maxPrice > 0;
+  const hasActiveFilter = Boolean(
+    search.q || search.category || search.metal || minPrice > 0 || maxPrice > 0,
+  );
 
   const select = "w-full rounded-md border border-site-import-border bg-site-import-background px-3 py-2 text-sm";
 
@@ -121,7 +167,7 @@ function ProductsPage() {
           className={select}
         >
           <option value="">All categories</option>
-          {categories.map((c) => <option key={c}>{c}</option>)}
+          {categories.map((c) => <option key={c} value={c}>{c}</option>)}
         </select>
         <select
           aria-label="Metal"
@@ -130,16 +176,19 @@ function ProductsPage() {
           className={select}
         >
           <option value="">All metals</option>
-          {metals.map((m) => <option key={m}>{m}</option>)}
+          {metals.map((m) => <option key={m} value={m}>{m}</option>)}
         </select>
         <div className="grid grid-cols-2 gap-2">
           <select
             aria-label="Price"
-            value={maxPrice}
-            onChange={(e) => { setMaxPrice(Number(e.target.value)); update({}); }}
+            value={priceKey}
+            onChange={(e) => {
+              const found = priceOptions.find((o) => o.key === e.target.value);
+              if (found) update({ minPrice: found.minPrice, maxPrice: found.maxPrice });
+            }}
             className={select}
           >
-            {PRICE_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+            {priceOptions.map((o) => <option key={o.key} value={o.key}>{o.label}</option>)}
           </select>
           <select
             aria-label="Sort"
@@ -172,7 +221,7 @@ function ProductsPage() {
             </p>
             {hasActiveFilter && (
               <button
-                onClick={() => { setMaxPrice(0); update({ q: "", category: "", metal: "", sort: "" }); }}
+                onClick={() => update({ q: "", category: "", metal: "", minPrice: 0, maxPrice: 0, sort: "" })}
                 className="mt-4 rounded-md border border-site-import-border px-4 py-2 text-sm text-site-import-primary hover:bg-site-import-card"
               >
                 Clear all filters

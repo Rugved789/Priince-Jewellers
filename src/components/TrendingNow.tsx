@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
+import { menuFilters } from "@/lib/menu-filters";
 
 // ═══════════════════════════════════════════════════════════════════════════
 // CONFIGURATION: Collections with theme rotation
@@ -56,11 +57,12 @@ const THEME_GRADIENTS: Record<Theme, string> = {
 
 function TrendingCard({ item }: { item: TrendingItem }) {
   const gradient = THEME_GRADIENTS[item.theme];
+  const filters = menuFilters(item.name);
 
   return (
     <Link
       to="/products"
-      search={{ category: item.slug, q: "", metal: "", sort: "", page: 1 }}
+      search={{ ...filters, sort: "", page: 1 }}
       className="pj-trending-card group"
       style={{ ["--card-gradient" as any]: gradient }}
     >

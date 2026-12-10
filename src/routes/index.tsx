@@ -1,6 +1,6 @@
 import { menuUrl } from "@/lib/menu-filters";
 import { MobileNav } from "@/components/MobileNav";
-import type { CSSProperties } from "react";
+import type { CSSProperties, MouseEvent } from "react";
 import { useEffect } from "react";
 import { useSyncExternalStore } from "react";
 import { useState } from "react";
@@ -356,6 +356,40 @@ function ImportedSection() {
 }
 
 function ImportedNav({ onCloseMenu }: { onCloseMenu: () => void }) {
+  const activateSubTab = (target: EventTarget | null) => {
+    if (!(target instanceof Element)) return;
+    const subItem = target.closest("li.secondlevel-menu-item");
+    if (!subItem) return;
+    const list = subItem.parentElement;
+    if (!list) return;
+    list.querySelectorAll(":scope > li.secondlevel-menu-item.show").forEach((el) => {
+      if (el !== subItem) el.classList.remove("show");
+    });
+    subItem.classList.add("show");
+  };
+
+  const resetSubTabs = (target: EventTarget | null) => {
+    if (!(target instanceof Element)) return;
+    const topItem = target.closest("li.firstlevel-menu-item");
+    if (!topItem) return;
+    const secondList = topItem.querySelector(":scope > ul.secondlevel-menu");
+    if (!secondList) return;
+    const items = secondList.querySelectorAll(":scope > li.secondlevel-menu-item");
+    items.forEach((el, idx) => el.classList.toggle("show", idx === 0));
+  };
+
+  const handleNavClick = (event: MouseEvent<HTMLUListElement>) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const anchor = target.closest("a");
+    if (!anchor) return;
+    const href = anchor.getAttribute("href");
+    if (href === "#") {
+      event.preventDefault();
+      activateSubTab(anchor);
+    }
+  };
+
   return (
     <nav className={"navbar navbar-expand-lg \x62g-inverse \x63ol-12 nav-bar-mobile navbar-megamenu"}>
       <div className={"close-menu clearfix d-lg-none"}><div className={"login-mobile-link login-modal-open"} style={{ position: "absolute" }}><svg width="18" height="20">{"\n            "}<g><path d="M8.99985 13C5.82977 13 3.01065 14.5306 1.21585 16.906C0.829555 17.4172 0.63641 17.6728 0.642728 18.0183C0.647609 18.2852 0.815212 18.6219 1.02522 18.7867C1.29704 19 1.67372 19 2.42708 19H15.5726C16.326 19 16.7027 19 16.9745 18.7867C17.1845 18.6219 17.3521 18.2852 17.357 18.0183C17.3633 17.6728 17.1701 17.4172 16.7839 16.906C14.9891 14.5306 12.1699 13 8.99985 13Z" stroke="#631517" strokeLinecap="round" strokeLinejoin="round" /><path d="M8.99985 10C11.4851 10 13.4999 7.98528 13.4999 5.5C13.4999 3.01472 11.4851 1 8.99985 1C6.51457 1 4.49985 3.01472 4.49985 5.5C4.49985 7.98528 6.51457 10 8.99985 10Z" stroke="#631517" strokeLinecap="round" strokeLinejoin="round" /></g>{"\n        "}</svg></div><div className={"close-button-container pull-right \x6austify-content-end"}><button className={"\x66loat-right close-menu-button"} type="button" aria-label="Close Menu" onClick={onCloseMenu}>{"\n            "}<i className={"fa fa-close"} />{"\n        "}</button></div><input type="hidden" name="customerAuthenticated" id="customer-authenticated" defaultValue="false" /><input type="hidden" name="customerName" id="customer-name" defaultValue="null null" /><input type="hidden" name="showEncirclePoints" id="showEncirclePoints" defaultValue="" /><input type="hidden" name="encirclePoints" id="encirclePoints" defaultValue="0" /><input type="hidden" name="showNeuCoins" id="showNeuCoins" defaultValue="null" /><input type="hidden" name="neuCoins" id="neuCoins" defaultValue="null" /><div className={"html-slot-container \x63ol-sm-6 \x63ol-8"}><div className={"\x70-0 \x70t-3 promotion-content login-mobile-link login-modal-open"} data-toggle="modal" data-target="#loginModal"><img alt="background Icon" className={"subtract-background"} /><div className={"row position-relative"}><div className={"\x63ol-5 \x6ceft-sec \x70l-4 \x70r-0"}><img alt="background Icon" className={"promotion-slot"} /></div><div className={"\x63ol-7 \x70l-4 \x72ight-sec"}><div className={"html-slot-container \x70t-2"}><div className={""}><p className={"\x74ext-header-menu-1 \x6d-0"}>Flat Rs. 500 off</p><p className={"\x74ext-header-menu-2"}>on your first order</p></div><div className={"\x74ext-header-menu \x70b-2 \x70t-0"} data-toggle="modal" data-target="#loginModal"><a className={"login-mobile \x70r-2"} href="#">
@@ -1972,7 +2006,20 @@ function ImportedNav({ onCloseMenu }: { onCloseMenu: () => void }) {
       </div>
       <div className={"menu-group d-none d-lg-block headings \x70x-1 megamenu-group"} role="navigation">
         <div className={"\x63ontainer"}>
-          <ul className={"nav firstlevel-menu"} role="menu">
+          <ul
+            className={"nav firstlevel-menu"}
+            role="menu"
+            onMouseOver={(e) => activateSubTab(e.target)}
+            onFocus={(e) => activateSubTab(e.target)}
+            onMouseOut={(e) => {
+              const related = e.relatedTarget;
+              const topItem = e.target instanceof Element ? e.target.closest("li.firstlevel-menu-item") : null;
+              if (topItem && (!(related instanceof Node) || !topItem.contains(related))) {
+                resetSubTabs(topItem);
+              }
+            }}
+            onClick={handleNavClick}
+          >
             <li className={"nav-item dropdown firstlevel-menu-item megamenu-item"} role="presentation">
               <a aria-expanded="false" aria-haspopup="true" className={"nav-link dropdown-toggle"} data-toggle="dropdown" href={menuUrl("All Jewellery")} id="tq-jewellery" role="button" tabIndex={0} target="">{"\n                                        "}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={"category-thumbnail \x6dr-2"} width="20" height="20"><path d="M4 5c2.2 5.2 5 8 8 8s5.8-2.8 8-8" /><circle cx="12" cy="13.2" r="1" /><path d="M12 14.2c-1.8 1.9-2.8 3.3-2.8 4.6a2.8 2.8 0 0 0 5.6 0c0-1.3-1-2.7-2.8-4.6Z" /><path d="M12 16.5v2" /></svg>
                 All Jewellery</a>
@@ -1982,7 +2029,7 @@ function ImportedNav({ onCloseMenu }: { onCloseMenu: () => void }) {
                   </a>
                   <div className={"thirdlevel-menu-outer-section template-1-icon-with-text"}>
                     <div className={"\x6ceft-and-right-container"}>
-                      <div className={"\x6ceft-side "}>
+                      <div className={"\x6ceft-side full-width-left-side"}>
                         <ul className={"thirdlevel-menu"} style={{ left: "-100.5px" }}>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center show"} role="presentation">
                             <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("All Jewellery")} id="tq-all-jewellery" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>All Jewellery</span>{"\n                                                "}</a>
@@ -2021,38 +2068,6 @@ function ImportedNav({ onCloseMenu }: { onCloseMenu: () => void }) {
                             <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Pendants & Earring Set")} id="tq-pendant-earrings-set" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}> Pendants &amp; Earring Set</span>{"\n                                                "}</a>
                           </li>
                         </ul>
-                        <div className={"banner \x62ottom-category-banner-section"}>
-                          <div className={"desktop"}>
-                            <div className={"\x63ontent-image-vertical-banner"}>
-                              <div className={"image-content-contaier"}>
-                                <div className={"img-container"}>
-                                  <img src="/site-assets/fcf837a3c8cdcdfe.webp" data-pj-fill="" alt="banner" loading="lazy" />
-                                </div>
-                                <div className={"content"}>
-                                  <h3>Jewellery for Every Moment—See It All Here!</h3>
-                                  <p>14,000+ designs to choose from</p>
-                                </div>
-                              </div>
-                              <a className={"custom-btn"} href={menuUrl("All Jewellery")}> View All</a>
-                            </div>
-                          </div>
-                          <div className={"mobile"}>
-                            <a className={"\x77-100 \x68-100"} href={menuUrl("banner")}>
-                              <img src="/site-assets/priince-wedding-hero.jpg" data-pj-fill="" alt="banner" className={"single-img"} loading="lazy" />
-                            </a>
-                          </div>
-                        </div>
-                      </div>
-                      <div className={"\x72ight-side \x72ight-side-category-banner-section"}>
-                        <div className={"desktop"}>
-                          <div className={"image-text-container"}>
-                            <img src="/site-assets/priince-diamond-hero.jpg" data-pj-fill="" className={"image-pointer"} alt="banner" loading="lazy" />
-                            <h3>Discover Timeless Crafted Gold Jewellery.</h3>
-                            <a className={"custom-btn"} href={menuUrl("All Jewellery")} style={{ minHeight: "auto", width: "fit-content", marginLeft: "15px", color: "rgb(149, 70, 72)", padding: "0px", fontWeight: "400", textDecoration: "underline" }}>Explore
-                              Now
-                              <img src="/site-assets/bd489986e613719f.webp" data-pj-fill="" alt="banner" loading="lazy" />{"\n        "}</a>
-                          </div>
-                        </div>
                       </div>
                     </div>
                   </div>
@@ -2062,53 +2077,21 @@ function ImportedNav({ onCloseMenu }: { onCloseMenu: () => void }) {
                   </a>
                   <div className={"thirdlevel-menu-outer-section template-2-thumbnail-image-and-text"}>
                     <div className={"\x6ceft-and-right-container"}>
-                      <div className={"\x6ceft-side "}>
+                      <div className={"\x6ceft-side full-width-left-side"}>
                         <ul className={"thirdlevel-menu"} style={{ left: "-100.5px" }}>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center show"} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={"/products"} id="tq-25k" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>&lt;25K</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("<25K")} id="tq-25k" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>&lt;25K</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={"/products"} id="tq-25k-50k" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>25K-50K</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("25K-50K")} id="tq-25k-50k" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>25K-50K</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={"/products"} id="tq-50k-1l" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>50K-1L</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("50K-1L")} id="tq-50k-1l" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>50K-1L</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={"/products"} id="tq-1l-above" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>1L &amp; Above</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("1L & Above")} id="tq-1l-above" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>1L &amp; Above</span>{"\n                                                "}</a>
                           </li>
                         </ul>
-                        <div className={"banner \x62ottom-category-banner-section"}>
-                          <div className={"desktop"}>
-                            <div className={"\x63ontent-image-vertical-banner"}>
-                              <div className={"image-content-contaier"}>
-                                <div className={"img-container"}>
-                                  <img src="/site-assets/56c04a6582edfa00.jpg" data-pj-fill="" alt="banner" loading="lazy" />
-                                </div>
-                                <div className={"content"}>
-                                  <h3>Jewellery for Every Moment—See It All Here!</h3>
-                                  <p>14,000+ designs to choose from</p>
-                                </div>
-                              </div>
-                              <a className={"custom-btn"} href={menuUrl("All Jewellery")}> View All</a>
-                            </div>
-                          </div>
-                          <div className={"mobile"}>
-                            <a className={"\x77-100 \x68-100"} href={menuUrl("banner")}>
-                              <img src="/site-assets/68f2d20fbdc5ebf9.jpg" data-pj-fill="" alt="banner" className={"single-img"} loading="lazy" />
-                            </a>
-                          </div>
-                        </div>
-                      </div>
-                      <div className={"\x72ight-side \x72ight-side-category-banner-section"}>
-                        <div className={"desktop"}>
-                          <div className={"image-text-container"}>
-                            <img src="/site-assets/58bc918b195e8dd1.webp" data-pj-fill="" className={"image-pointer"} alt="banner" loading="lazy" />
-                            <h3>Discover Timeless Crafted Gold Jewellery.</h3>
-                            <a className={"custom-btn"} href={menuUrl("All Jewellery")} style={{ minHeight: "auto", width: "fit-content", marginLeft: "15px", color: "rgb(149, 70, 72)", padding: "0px", fontWeight: "400", textDecoration: "underline" }}>Explore
-                              Now
-                              <img src="/site-assets/685b7911d5b22c8a.webp" data-pj-fill="" alt="banner" loading="lazy" />{"\n        "}</a>
-                          </div>
-                        </div>
                       </div>
                     </div>
                   </div>
@@ -2118,53 +2101,21 @@ function ImportedNav({ onCloseMenu }: { onCloseMenu: () => void }) {
                   </a>
                   <div className={"thirdlevel-menu-outer-section template-2-thumbnail-image-and-text"}>
                     <div className={"\x6ceft-and-right-container"}>
-                      <div className={"\x6ceft-side "}>
+                      <div className={"\x6ceft-side full-width-left-side"}>
                         <ul className={"thirdlevel-menu"} style={{ left: "-100.5px" }}>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center show"} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={"/products"} id="tq-jewellery-office-wear" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Office Wear</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Office Wear")} id="tq-jewellery-office-wear" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Office Wear</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={"/products"} id="tq-jewellery-modern-wear" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Modern Wear</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Modern Wear")} id="tq-jewellery-modern-wear" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Modern Wear</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={"/products"} id="tq-jewellery-casual-wear" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Casual Wear</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Casual Wear")} id="tq-jewellery-casual-wear" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Casual Wear</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={"/products"} id="tq-jewellery-traditional-wear" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Traditional Wear</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Traditional Wear")} id="tq-jewellery-traditional-wear" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Traditional Wear</span>{"\n                                                "}</a>
                           </li>
                         </ul>
-                        <div className={"banner \x62ottom-category-banner-section"}>
-                          <div className={"desktop"}>
-                            <div className={"\x63ontent-image-vertical-banner"}>
-                              <div className={"image-content-contaier"}>
-                                <div className={"img-container"}>
-                                  <img src="/site-assets/884158cbbb5d448f.jpg" data-pj-fill="" alt="banner" loading="lazy" />
-                                </div>
-                                <div className={"content"}>
-                                  <h3>Jewellery for Every Moment—See It All Here!</h3>
-                                  <p>14,000+ designs to choose from</p>
-                                </div>
-                              </div>
-                              <a className={"custom-btn"} href={menuUrl("All Jewellery")}> View All</a>
-                            </div>
-                          </div>
-                          <div className={"mobile"}>
-                            <a className={"\x77-100 \x68-100"} href={menuUrl("banner")}>
-                              <img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" alt="banner" className={"single-img"} loading="lazy" />
-                            </a>
-                          </div>
-                        </div>
-                      </div>
-                      <div className={"\x72ight-side \x72ight-side-category-banner-section"} style={{ minHeight: "558.344px" }}>
-                        <div className={"desktop"}>
-                          <div className={"image-text-container"}>
-                            <img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"image-pointer"} alt="banner" loading="lazy" />
-                            <h3>Discover Timeless Crafted Gold Jewellery.</h3>
-                            <a className={"custom-btn"} href={menuUrl("All Jewellery")} style={{ color: "#954648", minHeight: "auto", padding: "0", width: "fit-content", fontWeight: "400", textDecoration: "underline", marginLeft: "15px" }}>Explore
-                              Now
-                              <img src="/site-assets/fcf837a3c8cdcdfe.webp" data-pj-fill="" alt="banner" loading="lazy" />{"\n        "}</a>
-                          </div>
-                        </div>
                       </div>
                     </div>
                   </div>
@@ -2174,7 +2125,7 @@ function ImportedNav({ onCloseMenu }: { onCloseMenu: () => void }) {
                   </a>
                   <div className={"thirdlevel-menu-outer-section template-2-thumbnail-image-and-text"} style={{ minHeight: "558.344px" }}>
                     <div className={"\x6ceft-and-right-container"}>
-                      <div className={"\x6ceft-side "}>
+                      <div className={"\x6ceft-side full-width-left-side"}>
                         <ul className={"thirdlevel-menu"} style={{ left: "-100.5px" }}>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center show"} role="presentation">
                             <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Women")} id="tq-womens-jewellery" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Women</span>{"\n                                                "}</a>
@@ -2186,38 +2137,6 @@ function ImportedNav({ onCloseMenu }: { onCloseMenu: () => void }) {
                             <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Kids & Teens")} id="tq-kids-jewellery" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Kids &amp; Teens</span>{"\n                                                "}</a>
                           </li>
                         </ul>
-                        <div className={"banner \x62ottom-category-banner-section"}>
-                          <div className={"desktop"}>
-                            <div className={"\x63ontent-image-vertical-banner"}>
-                              <div className={"image-content-contaier"}>
-                                <div className={"img-container"}>
-                                  <img src="/site-assets/priince-wedding-hero.jpg" data-pj-fill="" alt="banner" loading="lazy" />
-                                </div>
-                                <div className={"content"}>
-                                  <h3>Jewellery for Every Moment—See It All Here!</h3>
-                                  <p>14,000+ designs to choose from</p>
-                                </div>
-                              </div>
-                              <a className={"custom-btn"} href={menuUrl("All Jewellery")}> View All</a>
-                            </div>
-                          </div>
-                          <div className={"mobile"}>
-                            <a className={"\x77-100 \x68-100"} href={menuUrl("banner")}>
-                              <img src="/site-assets/priince-diamond-hero.jpg" data-pj-fill="" alt="banner" className={"single-img"} loading="lazy" />
-                            </a>
-                          </div>
-                        </div>
-                      </div>
-                      <div className={"\x72ight-side \x72ight-side-category-banner-section"} style={{ minHeight: "558.344px" }}>
-                        <div className={"desktop"}>
-                          <div className={"image-text-container"}>
-                            <img src="/site-assets/bd489986e613719f.webp" data-pj-fill="" className={"image-pointer"} alt="banner" loading="lazy" />
-                            <h3>Discover Timeless Crafted Gold Jewellery.</h3>
-                            <a className={"custom-btn"} href={menuUrl("All Jewellery")} style={{ color: "#954648", minHeight: "auto", padding: "0", width: "fit-content", fontWeight: "400", textDecoration: "underline", marginLeft: "15px" }}>Explore
-                              Now
-                              <img src="/site-assets/56c04a6582edfa00.jpg" data-pj-fill="" alt="banner" loading="lazy" />{"\n        "}</a>
-                          </div>
-                        </div>
                       </div>
                     </div>
                   </div>
@@ -2233,7 +2152,7 @@ function ImportedNav({ onCloseMenu }: { onCloseMenu: () => void }) {
                   </a>
                   <div className={"thirdlevel-menu-outer-section template-1-icon-with-text"} style={{ minHeight: "558.344px" }}>
                     <div className={"\x6ceft-and-right-container"}>
-                      <div className={"\x6ceft-side "}>
+                      <div className={"\x6ceft-side full-width-left-side"}>
                         <ul className={"thirdlevel-menu"} style={{ left: "-263.391px" }}>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center show"} role="presentation">
                             <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("All Gold")} id="tq-all-gold" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>All Gold</span>{"\n                                                "}</a>
@@ -2272,38 +2191,6 @@ function ImportedNav({ onCloseMenu }: { onCloseMenu: () => void }) {
                             <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Gold Mangalsutras")} id="tq-gold-mangalsutra" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Gold Mangalsutras</span>{"\n                                                "}</a>
                           </li>
                         </ul>
-                        <div className={"banner \x62ottom-category-banner-section"}>
-                          <div className={"desktop"}>
-                            <div className={"\x63ontent-image-vertical-banner"}>
-                              <div className={"image-content-contaier"}>
-                                <div className={"img-container"}>
-                                  <img src="/site-assets/68f2d20fbdc5ebf9.jpg" data-pj-fill="" alt="banner" loading="lazy" />
-                                </div>
-                                <div className={"content"}>
-                                  <h3>From Classic to Contemporary.</h3>
-                                  <p>Explore 6000+ Stunning Designs.</p>
-                                </div>
-                              </div>
-                              <a className={"custom-btn"} href={menuUrl("All Gold")}> View All</a>
-                            </div>
-                          </div>
-                          <div className={"mobile"}>
-                            <a className={"\x77-100 \x68-100"} href={menuUrl("banner")}>
-                              <img src="/site-assets/58bc918b195e8dd1.webp" data-pj-fill="" alt="banner" className={"single-img"} loading="lazy" />
-                            </a>
-                          </div>
-                        </div>
-                      </div>
-                      <div className={"\x72ight-side \x72ight-side-category-banner-section"} style={{ minHeight: "558.344px" }}>
-                        <div className={"desktop"}>
-                          <div className={"image-text-container"}>
-                            <img src="/site-assets/685b7911d5b22c8a.webp" data-pj-fill="" className={"image-pointer"} alt="banner" loading="lazy" />
-                            <h3>Jewellery for every story your wedding holds</h3>
-                            <a className={"custom-btn"} href={menuUrl("All Gold")} style={{ color: "#954648", minHeight: "auto", padding: "0", width: "fit-content", fontWeight: "400", textDecoration: "underline", marginLeft: "15px" }}>Explore
-                              Now
-                              <img src="/site-assets/884158cbbb5d448f.jpg" data-pj-fill="" alt="banner" loading="lazy" />{"\n        "}</a>
-                          </div>
-                        </div>
                       </div>
                     </div>
                   </div>
@@ -2313,53 +2200,21 @@ function ImportedNav({ onCloseMenu }: { onCloseMenu: () => void }) {
                   </a>
                   <div className={"thirdlevel-menu-outer-section template-2-thumbnail-image-and-text"} style={{ minHeight: "558.344px" }}>
                     <div className={"\x6ceft-and-right-container"}>
-                      <div className={"\x6ceft-side "}>
+                      <div className={"\x6ceft-side full-width-left-side"}>
                         <ul className={"thirdlevel-menu"} style={{ left: "-263.391px" }}>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center show"} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={"/products"} id="tq-25k-gold" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>&lt;25K</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("<25K", { metal: "Gold" })} id="tq-25k-gold" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>&lt;25K</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={"/products"} id="tq-25k-50k-gold" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>25K - 50K</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("25K - 50K", { metal: "Gold" })} id="tq-25k-50k-gold" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>25K - 50K</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={"/products"} id="tq-50k-1l-gold" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>50K - 1L</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("50K - 1L", { metal: "Gold" })} id="tq-50k-1l-gold" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>50K - 1L</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={"/products"} id="tq-1L-above-gold" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>1L &amp; Above</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("1L & Above", { metal: "Gold" })} id="tq-1L-above-gold" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>1L &amp; Above</span>{"\n                                                "}</a>
                           </li>
                         </ul>
-                        <div className={"banner \x62ottom-category-banner-section"}>
-                          <div className={"desktop"}>
-                            <div className={"\x63ontent-image-vertical-banner"}>
-                              <div className={"image-content-contaier"}>
-                                <div className={"img-container"}>
-                                  <img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" alt="banner" loading="lazy" />
-                                </div>
-                                <div className={"content"}>
-                                  <h3>From Classic to Contemporary.</h3>
-                                  <p>Explore 6000+ Stunning Designs.</p>
-                                </div>
-                              </div>
-                              <a className={"custom-btn"} href={menuUrl("All Gold")}> View All</a>
-                            </div>
-                          </div>
-                          <div className={"mobile"}>
-                            <a className={"\x77-100 \x68-100"} href={menuUrl("banner")}>
-                              <img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" alt="banner" className={"single-img"} loading="lazy" />
-                            </a>
-                          </div>
-                        </div>
-                      </div>
-                      <div className={"\x72ight-side \x72ight-side-category-banner-section"} style={{ minHeight: "558.344px" }}>
-                        <div className={"desktop"}>
-                          <div className={"image-text-container"}>
-                            <img src="/site-assets/fcf837a3c8cdcdfe.webp" data-pj-fill="" className={"image-pointer"} alt="banner" loading="lazy" />
-                            <h3>Jewellery for every story your wedding holds</h3>
-                            <a className={"custom-btn"} href={menuUrl("All Gold")} style={{ color: "#954648", minHeight: "auto", padding: "0", width: "fit-content", fontWeight: "400", textDecoration: "underline", marginLeft: "15px" }}>Explore
-                              Now
-                              <img src="/site-assets/priince-wedding-hero.jpg" data-pj-fill="" alt="banner" loading="lazy" />{"\n        "}</a>
-                          </div>
-                        </div>
                       </div>
                     </div>
                   </div>
@@ -2369,53 +2224,21 @@ function ImportedNav({ onCloseMenu }: { onCloseMenu: () => void }) {
                   </a>
                   <div className={"thirdlevel-menu-outer-section template-2-thumbnail-image-and-text"} style={{ minHeight: "558.344px" }}>
                     <div className={"\x6ceft-and-right-container"}>
-                      <div className={"\x6ceft-side "}>
+                      <div className={"\x6ceft-side full-width-left-side"}>
                         <ul className={"thirdlevel-menu"} style={{ left: "-263.391px" }}>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center show"} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={"/products"} id="tq-gold-office-wear" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Office Wear</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Office Wear", { metal: "Gold" })} id="tq-gold-office-wear" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Office Wear</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={"/products"} id="tq-gold-modern-wear" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Modern Wear</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Modern Wear", { metal: "Gold" })} id="tq-gold-modern-wear" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Modern Wear</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={"/products"} id="tq-gold-casual-wear" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Casual Wear</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Casual Wear", { metal: "Gold" })} id="tq-gold-casual-wear" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Casual Wear</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={"/products"} id="tq-gold-traditional-wear" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Traditional Wear</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Traditional Wear", { metal: "Gold" })} id="tq-gold-traditional-wear" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Traditional Wear</span>{"\n                                                "}</a>
                           </li>
                         </ul>
-                        <div className={"banner \x62ottom-category-banner-section"}>
-                          <div className={"desktop"}>
-                            <div className={"\x63ontent-image-vertical-banner"}>
-                              <div className={"image-content-contaier"}>
-                                <div className={"img-container"}>
-                                  <img src="/site-assets/priince-diamond-hero.jpg" data-pj-fill="" alt="banner" loading="lazy" />
-                                </div>
-                                <div className={"content"}>
-                                  <h3>From Classic to Contemporary.</h3>
-                                  <p>Explore 6000+ Stunning Designs.</p>
-                                </div>
-                              </div>
-                              <a className={"custom-btn"} href={menuUrl("All Gold")}> View All</a>
-                            </div>
-                          </div>
-                          <div className={"mobile"}>
-                            <a className={"\x77-100 \x68-100"} href={menuUrl("banner")}>
-                              <img src="/site-assets/bd489986e613719f.webp" data-pj-fill="" alt="banner" className={"single-img"} loading="lazy" />
-                            </a>
-                          </div>
-                        </div>
-                      </div>
-                      <div className={"\x72ight-side \x72ight-side-category-banner-section"} style={{ minHeight: "558.344px" }}>
-                        <div className={"desktop"}>
-                          <div className={"image-text-container"}>
-                            <img src="/site-assets/56c04a6582edfa00.jpg" data-pj-fill="" className={"image-pointer"} alt="banner" loading="lazy" />
-                            <h3>Jewellery for every story your wedding holds</h3>
-                            <a className={"custom-btn"} href={menuUrl("All Gold")} style={{ color: "#954648", minHeight: "auto", padding: "0", width: "fit-content", fontWeight: "400", textDecoration: "underline", marginLeft: "15px" }}>Explore
-                              Now
-                              <img src="/site-assets/68f2d20fbdc5ebf9.jpg" data-pj-fill="" alt="banner" loading="lazy" />{"\n        "}</a>
-                          </div>
-                        </div>
                       </div>
                     </div>
                   </div>
@@ -2425,65 +2248,33 @@ function ImportedNav({ onCloseMenu }: { onCloseMenu: () => void }) {
                   </a>
                   <div className={"thirdlevel-menu-outer-section template-1-icon-with-text"} style={{ minHeight: "558.344px" }}>
                     <div className={"\x6ceft-and-right-container"}>
-                      <div className={"\x6ceft-side "}>
+                      <div className={"\x6ceft-side full-width-left-side"}>
                         <ul className={"thirdlevel-menu"} style={{ left: "-263.391px" }}>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center show"} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("1 Gram")} id="tq-gold-gram-1" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>1 Gram</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("1 Gram", { metal: "Gold" })} id="tq-gold-gram-1" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>1 Gram</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("2 Gram")} id="tq-gold-gram-2" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>2 Gram</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("2 Gram", { metal: "Gold" })} id="tq-gold-gram-2" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>2 Gram</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("4 Gram")} id="tq-gold-gram-4" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>4 Gram</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("4 Gram", { metal: "Gold" })} id="tq-gold-gram-4" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>4 Gram</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("5 Gram")} id="tq-gold-gram-5" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>5 Gram</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("5 Gram", { metal: "Gold" })} id="tq-gold-gram-5" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>5 Gram</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("8 Gram")} id="tq-gold-gram-8" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>8 Gram</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("8 Gram", { metal: "Gold" })} id="tq-gold-gram-8" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>8 Gram</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("10 Gram")} id="tq-gold-gram-10" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>10 Gram</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("10 Gram", { metal: "Gold" })} id="tq-gold-gram-10" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>10 Gram</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("25 Gram")} id="tq-gold-gram-25" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>25 Gram</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("25 Gram", { metal: "Gold" })} id="tq-gold-gram-25" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>25 Gram</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("50 Gram")} id="tq-gold-gram-50" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>50 Gram</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("50 Gram", { metal: "Gold" })} id="tq-gold-gram-50" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>50 Gram</span>{"\n                                                "}</a>
                           </li>
                         </ul>
-                        <div className={"banner \x62ottom-category-banner-section"}>
-                          <div className={"desktop"}>
-                            <div className={"\x63ontent-image-vertical-banner"}>
-                              <div className={"image-content-contaier"}>
-                                <div className={"img-container"}>
-                                  <img src="/site-assets/58bc918b195e8dd1.webp" data-pj-fill="" alt="banner" loading="lazy" />
-                                </div>
-                                <div className={"content"}>
-                                  <h3>From Classic to Contemporary.</h3>
-                                  <p>Explore 6000+ Stunning Designs.</p>
-                                </div>
-                              </div>
-                              <a className={"custom-btn"} href={menuUrl("All Gold")}> View All</a>
-                            </div>
-                          </div>
-                          <div className={"mobile"}>
-                            <a className={"\x77-100 \x68-100"} href={menuUrl("banner")}>
-                              <img src="/site-assets/685b7911d5b22c8a.webp" data-pj-fill="" alt="banner" className={"single-img"} loading="lazy" />
-                            </a>
-                          </div>
-                        </div>
-                      </div>
-                      <div className={"\x72ight-side \x72ight-side-category-banner-section"} style={{ minHeight: "558.344px" }}>
-                        <div className={"desktop"}>
-                          <div className={"image-text-container"}>
-                            <img src="/site-assets/884158cbbb5d448f.jpg" data-pj-fill="" className={"image-pointer"} alt="banner" loading="lazy" />
-                            <h3>Jewellery for every story your wedding holds</h3>
-                            <a className={"custom-btn"} href={menuUrl("All Gold")} style={{ color: "#954648", minHeight: "auto", padding: "0", width: "fit-content", fontWeight: "400", textDecoration: "underline", marginLeft: "15px" }}>Explore
-                              Now
-                              <img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" alt="banner" loading="lazy" />{"\n        "}</a>
-                          </div>
-                        </div>
                       </div>
                     </div>
                   </div>
@@ -2493,59 +2284,27 @@ function ImportedNav({ onCloseMenu }: { onCloseMenu: () => void }) {
                   </a>
                   <div className={"thirdlevel-menu-outer-section template-1-icon-with-text"} style={{ minHeight: "558.344px" }}>
                     <div className={"\x6ceft-and-right-container"}>
-                      <div className={"\x6ceft-side "}>
+                      <div className={"\x6ceft-side full-width-left-side"}>
                         <ul className={"thirdlevel-menu"} style={{ left: "-263.391px" }}>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center show"} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Men's Bracelets")} id="tq-mens-bracelets" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Men's Bracelets</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Men's Bracelets", { metal: "Gold" })} id="tq-mens-bracelets" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Men's Bracelets</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Men's Chains")} id="tq-mens-chains" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Men's Chains</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Men's Chains", { metal: "Gold" })} id="tq-mens-chains" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Men's Chains</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Men's Engagement Rings")} id="tq-mens-engagement-ring" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Men's Engagement Rings</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Men's Engagement Rings", { metal: "Gold" })} id="tq-mens-engagement-ring" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Men's Engagement Rings</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Men's Kadas")} id="tq-mens-kadas" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Men's Kadas</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Men's Kadas", { metal: "Gold" })} id="tq-mens-kadas" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Men's Kadas</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Men's Pendants")} id="tq-mens-pendants" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Men's Pendants</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Men's Pendants", { metal: "Gold" })} id="tq-mens-pendants" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Men's Pendants</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Men's Rings")} id="tq-mens-rings" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Men's Rings</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Men's Rings", { metal: "Gold" })} id="tq-mens-rings" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Men's Rings</span>{"\n                                                "}</a>
                           </li>
                         </ul>
-                        <div className={"banner \x62ottom-category-banner-section"}>
-                          <div className={"desktop"}>
-                            <div className={"\x63ontent-image-vertical-banner"}>
-                              <div className={"image-content-contaier"}>
-                                <div className={"img-container"}>
-                                  <img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" alt="banner" loading="lazy" />
-                                </div>
-                                <div className={"content"}>
-                                  <h3>From Classic to Contemporary.</h3>
-                                  <p>Explore 6000+ Stunning Designs.</p>
-                                </div>
-                              </div>
-                              <a className={"custom-btn"} href={menuUrl("All Gold")}> View All</a>
-                            </div>
-                          </div>
-                          <div className={"mobile"}>
-                            <a className={"\x77-100 \x68-100"} href={menuUrl("banner")}>
-                              <img src="/site-assets/fcf837a3c8cdcdfe.webp" data-pj-fill="" alt="banner" className={"single-img"} loading="lazy" />
-                            </a>
-                          </div>
-                        </div>
-                      </div>
-                      <div className={"\x72ight-side \x72ight-side-category-banner-section"} style={{ minHeight: "558.344px" }}>
-                        <div className={"desktop"}>
-                          <div className={"image-text-container"}>
-                            <img src="/site-assets/priince-wedding-hero.jpg" data-pj-fill="" className={"image-pointer"} alt="banner" loading="lazy" />
-                            <h3>Jewellery for every story your wedding holds</h3>
-                            <a className={"custom-btn"} href={menuUrl("All Gold")} style={{ color: "#954648", minHeight: "auto", padding: "0", width: "fit-content", fontWeight: "400", textDecoration: "underline", marginLeft: "15px" }}>Explore
-                              Now
-                              <img src="/site-assets/priince-diamond-hero.jpg" data-pj-fill="" alt="banner" loading="lazy" />{"\n        "}</a>
-                          </div>
-                        </div>
                       </div>
                     </div>
                   </div>
@@ -2555,50 +2314,18 @@ function ImportedNav({ onCloseMenu }: { onCloseMenu: () => void }) {
                   </a>
                   <div className={"thirdlevel-menu-outer-section template-1-icon-with-text"} style={{ minHeight: "558.344px" }}>
                     <div className={"\x6ceft-and-right-container"}>
-                      <div className={"\x6ceft-side "}>
+                      <div className={"\x6ceft-side full-width-left-side"}>
                         <ul className={"thirdlevel-menu"} style={{ left: "-263.391px" }}>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center show"} role="presentation">
                             <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Rose")} id="tq-rose-gold-jewellery" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Rose</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("White")} id="tq-white-gold-jewellery" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>White</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("White", { metal: "Gold" })} id="tq-white-gold-jewellery" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>White</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Yellow")} id="tq-yellow-gold-jewellery" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Yellow</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Yellow", { metal: "Gold" })} id="tq-yellow-gold-jewellery" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Yellow</span>{"\n                                                "}</a>
                           </li>
                         </ul>
-                        <div className={"banner \x62ottom-category-banner-section"}>
-                          <div className={"desktop"}>
-                            <div className={"\x63ontent-image-vertical-banner"}>
-                              <div className={"image-content-contaier"}>
-                                <div className={"img-container"}>
-                                  <img src="/site-assets/bd489986e613719f.webp" data-pj-fill="" alt="banner" loading="lazy" />
-                                </div>
-                                <div className={"content"}>
-                                  <h3>From Classic to Contemporary.</h3>
-                                  <p>Explore 6000+ Stunning Designs.</p>
-                                </div>
-                              </div>
-                              <a className={"custom-btn"} href={menuUrl("All Gold")}> View All</a>
-                            </div>
-                          </div>
-                          <div className={"mobile"}>
-                            <a className={"\x77-100 \x68-100"} href={menuUrl("banner")}>
-                              <img src="/site-assets/56c04a6582edfa00.jpg" data-pj-fill="" alt="banner" className={"single-img"} loading="lazy" />
-                            </a>
-                          </div>
-                        </div>
-                      </div>
-                      <div className={"\x72ight-side \x72ight-side-category-banner-section"} style={{ minHeight: "558.344px" }}>
-                        <div className={"desktop"}>
-                          <div className={"image-text-container"}>
-                            <img src="/site-assets/68f2d20fbdc5ebf9.jpg" data-pj-fill="" className={"image-pointer"} alt="banner" loading="lazy" />
-                            <h3>Jewellery for every story your wedding holds</h3>
-                            <a className={"custom-btn"} href={menuUrl("All Gold")} style={{ color: "#954648", minHeight: "auto", padding: "0", width: "fit-content", fontWeight: "400", textDecoration: "underline", marginLeft: "15px" }}>Explore
-                              Now
-                              <img src="/site-assets/58bc918b195e8dd1.webp" data-pj-fill="" alt="banner" loading="lazy" />{"\n        "}</a>
-                          </div>
-                        </div>
                       </div>
                     </div>
                   </div>
@@ -2614,7 +2341,7 @@ function ImportedNav({ onCloseMenu }: { onCloseMenu: () => void }) {
                   </a>
                   <div className={"thirdlevel-menu-outer-section template-1-icon-with-text"} style={{ minHeight: "558.344px" }}>
                     <div className={"\x6ceft-and-right-container"}>
-                      <div className={"\x6ceft-side "}>
+                      <div className={"\x6ceft-side full-width-left-side"}>
                         <ul className={"thirdlevel-menu"} style={{ left: "-368.047px" }}>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center show"} role="presentation">
                             <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("All Diamond")} id="tq-all-diamond" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>All Diamond</span>{"\n                                                "}</a>
@@ -2647,38 +2374,6 @@ function ImportedNav({ onCloseMenu }: { onCloseMenu: () => void }) {
                             <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-1 column-header-color-1 \x66ont-weight-bold"} href={menuUrl("Diamond Pendants")} id="tq-diamond-pendants" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Diamond Pendants</span>{"\n                                                "}</a>
                           </li>
                         </ul>
-                        <div className={"banner \x62ottom-category-banner-section"}>
-                          <div className={"desktop"}>
-                            <div className={"\x63ontent-image-vertical-banner"}>
-                              <div className={"image-content-contaier"}>
-                                <div className={"img-container"}>
-                                  <img src="/site-assets/685b7911d5b22c8a.webp" data-pj-fill="" alt="banner" loading="lazy" />
-                                </div>
-                                <div className={"content"}>
-                                  <h3>Diamonds for Every Sparkle</h3>
-                                  <p>Discover 6500+ Exquisite Designs.</p>
-                                </div>
-                              </div>
-                              <a className={"custom-btn"} href={menuUrl("All Diamond")}> View All</a>
-                            </div>
-                          </div>
-                          <div className={"mobile"}>
-                            <a className={"\x77-100 \x68-100"} href={menuUrl("banner")}>
-                              <img src="/site-assets/884158cbbb5d448f.jpg" data-pj-fill="" alt="banner" className={"single-img"} loading="lazy" />
-                            </a>
-                          </div>
-                        </div>
-                      </div>
-                      <div className={"\x72ight-side \x72ight-side-category-banner-section"} style={{ minHeight: "558.344px" }}>
-                        <div className={"desktop"}>
-                          <div className={"image-text-container"}>
-                            <img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"image-pointer"} alt="banner" loading="lazy" />
-                            <h3>Natural Diamonds</h3>
-                            <a className={"custom-btn"} href={menuUrl("All Diamond")} style={{ color: "#954648", minHeight: "auto", padding: "0", width: "fit-content", fontWeight: "400", textDecoration: "underline", marginLeft: "15px" }}>
-                              Explore Now
-                              <img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" alt="banner" loading="lazy" />{"\n        "}</a>
-                          </div>
-                        </div>
                       </div>
                     </div>
                   </div>
@@ -2688,53 +2383,21 @@ function ImportedNav({ onCloseMenu }: { onCloseMenu: () => void }) {
                   </a>
                   <div className={"thirdlevel-menu-outer-section template-2-thumbnail-image-and-text"} style={{ minHeight: "558.344px" }}>
                     <div className={"\x6ceft-and-right-container"}>
-                      <div className={"\x6ceft-side "}>
+                      <div className={"\x6ceft-side full-width-left-side"}>
                         <ul className={"thirdlevel-menu"} style={{ left: "-368.047px" }}>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center show"} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={"/products"} id="tq-25k-diamond" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>&lt;25K</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("<25K", { metal: "Diamond" })} id="tq-25k-diamond" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>&lt;25K</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={"/products"} id="tq-25k-50k-diamond" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>25K - 50K</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("25K - 50K", { metal: "Diamond" })} id="tq-25k-50k-diamond" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>25K - 50K</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={"/products"} id="tq-50k-1l-diamond" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>50K - 1L</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("50K - 1L", { metal: "Diamond" })} id="tq-50k-1l-diamond" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>50K - 1L</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={"/products"} id="tq-1L-above-diamond" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>1L &amp; Above</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("1L & Above", { metal: "Diamond" })} id="tq-1L-above-diamond" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>1L &amp; Above</span>{"\n                                                "}</a>
                           </li>
                         </ul>
-                        <div className={"banner \x62ottom-category-banner-section"}>
-                          <div className={"desktop"}>
-                            <div className={"\x63ontent-image-vertical-banner"}>
-                              <div className={"image-content-contaier"}>
-                                <div className={"img-container"}>
-                                  <img src="/site-assets/fcf837a3c8cdcdfe.webp" data-pj-fill="" alt="banner" loading="lazy" />
-                                </div>
-                                <div className={"content"}>
-                                  <h3>Diamonds for Every Sparkle</h3>
-                                  <p>Discover 6500+ Exquisite Designs.</p>
-                                </div>
-                              </div>
-                              <a className={"custom-btn"} href={menuUrl("All Diamond")}> View All</a>
-                            </div>
-                          </div>
-                          <div className={"mobile"}>
-                            <a className={"\x77-100 \x68-100"} href={menuUrl("banner")}>
-                              <img src="/site-assets/priince-wedding-hero.jpg" data-pj-fill="" alt="banner" className={"single-img"} loading="lazy" />
-                            </a>
-                          </div>
-                        </div>
-                      </div>
-                      <div className={"\x72ight-side \x72ight-side-category-banner-section"} style={{ minHeight: "558.344px" }}>
-                        <div className={"desktop"}>
-                          <div className={"image-text-container"}>
-                            <img src="/site-assets/priince-diamond-hero.jpg" data-pj-fill="" className={"image-pointer"} alt="banner" loading="lazy" />
-                            <h3>Natural Diamonds</h3>
-                            <a className={"custom-btn"} href={menuUrl("All Diamond")} style={{ color: "#954648", minHeight: "auto", padding: "0", width: "fit-content", fontWeight: "400", textDecoration: "underline", marginLeft: "15px" }}>
-                              Explore Now
-                              <img src="/site-assets/bd489986e613719f.webp" data-pj-fill="" alt="banner" loading="lazy" />{"\n        "}</a>
-                          </div>
-                        </div>
                       </div>
                     </div>
                   </div>
@@ -2744,53 +2407,21 @@ function ImportedNav({ onCloseMenu }: { onCloseMenu: () => void }) {
                   </a>
                   <div className={"thirdlevel-menu-outer-section template-2-thumbnail-image-and-text"} style={{ minHeight: "558.344px" }}>
                     <div className={"\x6ceft-and-right-container"}>
-                      <div className={"\x6ceft-side "}>
+                      <div className={"\x6ceft-side full-width-left-side"}>
                         <ul className={"thirdlevel-menu"} style={{ left: "-368.047px" }}>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center show"} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={"/products"} id="tq-diamond-office-wear" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Office Wear</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Office Wear", { metal: "Diamond" })} id="tq-diamond-office-wear" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Office Wear</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={"/products"} id="tq-diamond-modern-wear" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Modern Wear</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Modern Wear", { metal: "Diamond" })} id="tq-diamond-modern-wear" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Modern Wear</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={"/products"} id="tq-diamond-casual-wear" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Casual Wear</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Casual Wear", { metal: "Diamond" })} id="tq-diamond-casual-wear" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Casual Wear</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={"/products"} id="tq-diamond-traditional-wear" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Traditional Wear</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Traditional Wear", { metal: "Diamond" })} id="tq-diamond-traditional-wear" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Traditional Wear</span>{"\n                                                "}</a>
                           </li>
                         </ul>
-                        <div className={"banner \x62ottom-category-banner-section"}>
-                          <div className={"desktop"}>
-                            <div className={"\x63ontent-image-vertical-banner"}>
-                              <div className={"image-content-contaier"}>
-                                <div className={"img-container"}>
-                                  <img src="/site-assets/56c04a6582edfa00.jpg" data-pj-fill="" alt="banner" loading="lazy" />
-                                </div>
-                                <div className={"content"}>
-                                  <h3>Diamonds for Every Sparkle</h3>
-                                  <p>Discover 6500+ Exquisite Designs.</p>
-                                </div>
-                              </div>
-                              <a className={"custom-btn"} href={menuUrl("All Diamond")}> View All</a>
-                            </div>
-                          </div>
-                          <div className={"mobile"}>
-                            <a className={"\x77-100 \x68-100"} href={menuUrl("banner")}>
-                              <img src="/site-assets/68f2d20fbdc5ebf9.jpg" data-pj-fill="" alt="banner" className={"single-img"} loading="lazy" />
-                            </a>
-                          </div>
-                        </div>
-                      </div>
-                      <div className={"\x72ight-side \x72ight-side-category-banner-section"} style={{ minHeight: "558.344px" }}>
-                        <div className={"desktop"}>
-                          <div className={"image-text-container"}>
-                            <img src="/site-assets/58bc918b195e8dd1.webp" data-pj-fill="" className={"image-pointer"} alt="banner" loading="lazy" />
-                            <h3>Natural Diamonds</h3>
-                            <a className={"custom-btn"} href={menuUrl("All Diamond")} style={{ color: "#954648", minHeight: "auto", padding: "0", width: "fit-content", fontWeight: "400", textDecoration: "underline", marginLeft: "15px" }}>
-                              Explore Now
-                              <img src="/site-assets/685b7911d5b22c8a.webp" data-pj-fill="" alt="banner" loading="lazy" />{"\n        "}</a>
-                          </div>
-                        </div>
                       </div>
                     </div>
                   </div>
@@ -2800,50 +2431,18 @@ function ImportedNav({ onCloseMenu }: { onCloseMenu: () => void }) {
                   </a>
                   <div className={"thirdlevel-menu-outer-section template-2-thumbnail-image-and-text"} style={{ minHeight: "558.344px" }}>
                     <div className={"\x6ceft-and-right-container"}>
-                      <div className={"\x6ceft-side "}>
+                      <div className={"\x6ceft-side full-width-left-side"}>
                         <ul className={"thirdlevel-menu"} style={{ left: "-368.047px" }}>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center show"} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={"/products"} id="tq-diamond-women" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Women</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Women", { metal: "Diamond" })} id="tq-diamond-women" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Women</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={"/products"} id="tq-diamond-men" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Men</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Men", { metal: "Diamond" })} id="tq-diamond-men" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Men</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={"/products"} id="tq-diamond-kids" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Kids &amp; Teens</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Kids & Teens", { metal: "Diamond" })} id="tq-diamond-kids" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Kids &amp; Teens</span>{"\n                                                "}</a>
                           </li>
                         </ul>
-                        <div className={"banner \x62ottom-category-banner-section"}>
-                          <div className={"desktop"}>
-                            <div className={"\x63ontent-image-vertical-banner"}>
-                              <div className={"image-content-contaier"}>
-                                <div className={"img-container"}>
-                                  <img src="/site-assets/884158cbbb5d448f.jpg" data-pj-fill="" alt="banner" loading="lazy" />
-                                </div>
-                                <div className={"content"}>
-                                  <h3>Diamonds for Every Sparkle</h3>
-                                  <p>Discover 6500+ Exquisite Designs.</p>
-                                </div>
-                              </div>
-                              <a className={"custom-btn"} href={menuUrl("All Diamond")}> View All</a>
-                            </div>
-                          </div>
-                          <div className={"mobile"}>
-                            <a className={"\x77-100 \x68-100"} href={menuUrl("banner")}>
-                              <img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" alt="banner" className={"single-img"} loading="lazy" />
-                            </a>
-                          </div>
-                        </div>
-                      </div>
-                      <div className={"\x72ight-side \x72ight-side-category-banner-section"} style={{ minHeight: "558.344px" }}>
-                        <div className={"desktop"}>
-                          <div className={"image-text-container"}>
-                            <img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"image-pointer"} alt="banner" loading="lazy" />
-                            <h3>Natural Diamonds</h3>
-                            <a className={"custom-btn"} href={menuUrl("All Diamond")} style={{ color: "#954648", minHeight: "auto", padding: "0", width: "fit-content", fontWeight: "400", textDecoration: "underline", marginLeft: "15px" }}>
-                              Explore Now
-                              <img src="/site-assets/fcf837a3c8cdcdfe.webp" data-pj-fill="" alt="banner" loading="lazy" />{"\n        "}</a>
-                          </div>
-                        </div>
                       </div>
                     </div>
                   </div>
@@ -2859,7 +2458,7 @@ function ImportedNav({ onCloseMenu }: { onCloseMenu: () => void }) {
                   </a>
                   <div className={"thirdlevel-menu-outer-section template-1-icon-with-text"} style={{ minHeight: "558.344px" }}>
                     <div className={"\x6ceft-and-right-container"}>
-                      <div className={"\x6ceft-side "}>
+                      <div className={"\x6ceft-side full-width-left-side"}>
                         <ul className={"thirdlevel-menu"} style={{ left: "-503.578px" }}>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center show"} role="presentation">
                             <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("All Earrings")} id="tq-all-style-earring" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>All Earrings</span>{"\n                                                "}</a>
@@ -2877,38 +2476,6 @@ function ImportedNav({ onCloseMenu }: { onCloseMenu: () => void }) {
                             <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Studs & Tops")} id="tq-stud-earrings" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Studs &amp; Tops</span>{"\n                                                "}</a>
                           </li>
                         </ul>
-                        <div className={"banner \x62ottom-category-banner-section"}>
-                          <div className={"desktop"}>
-                            <div className={"\x63ontent-image-vertical-banner"}>
-                              <div className={"image-content-contaier"}>
-                                <div className={"img-container"}>
-                                  <img src="/site-assets/priince-wedding-hero.jpg" data-pj-fill="" alt="banner" loading="lazy" />
-                                </div>
-                                <div className={"content"}>
-                                  <h3>Earrings for You — Crafted with Precision, Designed for Elegance.</h3>
-                                  <p>Explore 3500+ Stunning Styles.</p>
-                                </div>
-                              </div>
-                              <a className={"custom-btn"} href={menuUrl("All Earrings")}> View All</a>
-                            </div>
-                          </div>
-                          <div className={"mobile"}>
-                            <a className={"\x77-100 \x68-100"} href={menuUrl("banner")}>
-                              <img src="/site-assets/priince-diamond-hero.jpg" data-pj-fill="" alt="banner" className={"single-img"} loading="lazy" />
-                            </a>
-                          </div>
-                        </div>
-                      </div>
-                      <div className={"\x72ight-side \x72ight-side-category-banner-section"} style={{ minHeight: "558.344px" }}>
-                        <div className={"desktop"}>
-                          <div className={"image-text-container"}>
-                            <img src="/site-assets/bd489986e613719f.webp" data-pj-fill="" alt="banner" className={"image-pointer"} loading="lazy" />
-                            <h3>Singular brilliance, infinite charm</h3>
-                            <a className={"custom-btn"} href={menuUrl("All Earrings")} style={{ color: "#954648", minHeight: "auto", padding: "0", width: "fit-content", fontWeight: "400", textDecoration: "underline", marginLeft: "15px" }}>Shop
-                              now
-                              <img src="/site-assets/56c04a6582edfa00.jpg" data-pj-fill="" alt="banner" loading="lazy" />{"\n        "}</a>
-                          </div>
-                        </div>
                       </div>
                     </div>
                   </div>
@@ -2918,53 +2485,21 @@ function ImportedNav({ onCloseMenu }: { onCloseMenu: () => void }) {
                   </a>
                   <div className={"thirdlevel-menu-outer-section template-2-thumbnail-image-and-text"} style={{ minHeight: "558.344px" }}>
                     <div className={"\x6ceft-and-right-container"}>
-                      <div className={"\x6ceft-side "}>
+                      <div className={"\x6ceft-side full-width-left-side"}>
                         <ul className={"thirdlevel-menu"} style={{ left: "-503.578px" }}>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center show"} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("<25K")} id="tq-25k-earrings" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>&lt;25K</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("<25K", { category: "Earrings" })} id="tq-25k-earrings" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>&lt;25K</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("25K-50K")} id="tq-25k-50k-earrings" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>25K-50K</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("25K-50K", { category: "Earrings" })} id="tq-25k-50k-earrings" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>25K-50K</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("50K-1L")} id="tq-50k-1l-earrings" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>50K-1L</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("50K-1L", { category: "Earrings" })} id="tq-50k-1l-earrings" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>50K-1L</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("1L & Above")} id="tq-1l-above-earrings" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>1L &amp; Above</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("1L & Above", { category: "Earrings" })} id="tq-1l-above-earrings" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>1L &amp; Above</span>{"\n                                                "}</a>
                           </li>
                         </ul>
-                        <div className={"banner \x62ottom-category-banner-section"}>
-                          <div className={"desktop"}>
-                            <div className={"\x63ontent-image-vertical-banner"}>
-                              <div className={"image-content-contaier"}>
-                                <div className={"img-container"}>
-                                  <img src="/site-assets/68f2d20fbdc5ebf9.jpg" data-pj-fill="" alt="banner" loading="lazy" />
-                                </div>
-                                <div className={"content"}>
-                                  <h3>Earrings for You — Crafted with Precision, Designed for Elegance.</h3>
-                                  <p>Explore 3500+ Stunning Styles.</p>
-                                </div>
-                              </div>
-                              <a className={"custom-btn"} href={menuUrl("All Earrings")}> View All</a>
-                            </div>
-                          </div>
-                          <div className={"mobile"}>
-                            <a className={"\x77-100 \x68-100"} href={menuUrl("banner")}>
-                              <img src="/site-assets/58bc918b195e8dd1.webp" data-pj-fill="" alt="banner" className={"single-img"} loading="lazy" />
-                            </a>
-                          </div>
-                        </div>
-                      </div>
-                      <div className={"\x72ight-side \x72ight-side-category-banner-section"} style={{ minHeight: "558.344px" }}>
-                        <div className={"desktop"}>
-                          <div className={"image-text-container"}>
-                            <img src="/site-assets/685b7911d5b22c8a.webp" data-pj-fill="" alt="banner" className={"image-pointer"} loading="lazy" />
-                            <h3>Singular brilliance, infinite charm</h3>
-                            <a className={"custom-btn"} href={menuUrl("All Earrings")} style={{ color: "#954648", minHeight: "auto", padding: "0", width: "fit-content", fontWeight: "400", textDecoration: "underline", marginLeft: "15px" }}>Shop
-                              now
-                              <img src="/site-assets/884158cbbb5d448f.jpg" data-pj-fill="" alt="banner" loading="lazy" />{"\n        "}</a>
-                          </div>
-                        </div>
                       </div>
                     </div>
                   </div>
@@ -2974,53 +2509,21 @@ function ImportedNav({ onCloseMenu }: { onCloseMenu: () => void }) {
                   </a>
                   <div className={"thirdlevel-menu-outer-section template-2-thumbnail-image-and-text"} style={{ minHeight: "558.344px" }}>
                     <div className={"\x6ceft-and-right-container"}>
-                      <div className={"\x6ceft-side "}>
+                      <div className={"\x6ceft-side full-width-left-side"}>
                         <ul className={"thirdlevel-menu"} style={{ left: "-503.578px" }}>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center show"} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Office Wear")} id="tq-work-earrings" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Office Wear</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Office Wear", { category: "Earrings" })} id="tq-work-earrings" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Office Wear</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Modern Wear")} id="tq-modren-earrings" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Modern Wear</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Modern Wear", { category: "Earrings" })} id="tq-modren-earrings" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Modern Wear</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Casual Wear")} id="tq-casual-earrings" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Casual Wear</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Casual Wear", { category: "Earrings" })} id="tq-casual-earrings" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Casual Wear</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Traditional Wear")} id="tq-traditional-earrings" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Traditional Wear</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Traditional Wear", { category: "Earrings" })} id="tq-traditional-earrings" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Traditional Wear</span>{"\n                                                "}</a>
                           </li>
                         </ul>
-                        <div className={"banner \x62ottom-category-banner-section"}>
-                          <div className={"desktop"}>
-                            <div className={"\x63ontent-image-vertical-banner"}>
-                              <div className={"image-content-contaier"}>
-                                <div className={"img-container"}>
-                                  <img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" alt="banner" loading="lazy" />
-                                </div>
-                                <div className={"content"}>
-                                  <h3>Earrings for You — Crafted with Precision, Designed for Elegance.</h3>
-                                  <p>Explore 3500+ Stunning Styles.</p>
-                                </div>
-                              </div>
-                              <a className={"custom-btn"} href={menuUrl("All Earrings")}> View All</a>
-                            </div>
-                          </div>
-                          <div className={"mobile"}>
-                            <a className={"\x77-100 \x68-100"} href={menuUrl("banner")}>
-                              <img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" alt="banner" className={"single-img"} loading="lazy" />
-                            </a>
-                          </div>
-                        </div>
-                      </div>
-                      <div className={"\x72ight-side \x72ight-side-category-banner-section"} style={{ minHeight: "558.344px" }}>
-                        <div className={"desktop"}>
-                          <div className={"image-text-container"}>
-                            <img src="/site-assets/fcf837a3c8cdcdfe.webp" data-pj-fill="" alt="banner" className={"image-pointer"} loading="lazy" />
-                            <h3>Singular brilliance, infinite charm</h3>
-                            <a className={"custom-btn"} href={menuUrl("All Earrings")} style={{ color: "#954648", minHeight: "auto", padding: "0", width: "fit-content", fontWeight: "400", textDecoration: "underline", marginLeft: "15px" }}>Shop
-                              now
-                              <img src="/site-assets/priince-wedding-hero.jpg" data-pj-fill="" alt="banner" loading="lazy" />{"\n        "}</a>
-                          </div>
-                        </div>
                       </div>
                     </div>
                   </div>
@@ -3030,47 +2533,15 @@ function ImportedNav({ onCloseMenu }: { onCloseMenu: () => void }) {
                   </a>
                   <div className={"thirdlevel-menu-outer-section template-2-thumbnail-image-and-text"} style={{ minHeight: "558.344px" }}>
                     <div className={"\x6ceft-and-right-container"}>
-                      <div className={"\x6ceft-side "}>
+                      <div className={"\x6ceft-side full-width-left-side"}>
                         <ul className={"thirdlevel-menu"} style={{ left: "-503.578px" }}>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center show"} role="presentation">
                             <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Women's Earrings")} id="tq-women-earrings" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Women's Earrings</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Kids & Teens")} id="tq-kids-earrings" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Kids &amp; Teens</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Kids & Teens", { category: "Earrings" })} id="tq-kids-earrings" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Kids &amp; Teens</span>{"\n                                                "}</a>
                           </li>
                         </ul>
-                        <div className={"banner \x62ottom-category-banner-section"}>
-                          <div className={"desktop"}>
-                            <div className={"\x63ontent-image-vertical-banner"}>
-                              <div className={"image-content-contaier"}>
-                                <div className={"img-container"}>
-                                  <img src="/site-assets/priince-diamond-hero.jpg" data-pj-fill="" alt="banner" loading="lazy" />
-                                </div>
-                                <div className={"content"}>
-                                  <h3>Earrings for You — Crafted with Precision, Designed for Elegance.</h3>
-                                  <p>Explore 3500+ Stunning Styles.</p>
-                                </div>
-                              </div>
-                              <a className={"custom-btn"} href={menuUrl("All Earrings")}> View All</a>
-                            </div>
-                          </div>
-                          <div className={"mobile"}>
-                            <a className={"\x77-100 \x68-100"} href={menuUrl("banner")}>
-                              <img src="/site-assets/bd489986e613719f.webp" data-pj-fill="" alt="banner" className={"single-img"} loading="lazy" />
-                            </a>
-                          </div>
-                        </div>
-                      </div>
-                      <div className={"\x72ight-side \x72ight-side-category-banner-section"} style={{ minHeight: "558.344px" }}>
-                        <div className={"desktop"}>
-                          <div className={"image-text-container"}>
-                            <img src="/site-assets/56c04a6582edfa00.jpg" data-pj-fill="" alt="banner" className={"image-pointer"} loading="lazy" />
-                            <h3>Singular brilliance, infinite charm</h3>
-                            <a className={"custom-btn"} href={menuUrl("All Earrings")} style={{ color: "#954648", minHeight: "auto", padding: "0", width: "fit-content", fontWeight: "400", textDecoration: "underline", marginLeft: "15px" }}>Shop
-                              now
-                              <img src="/site-assets/68f2d20fbdc5ebf9.jpg" data-pj-fill="" alt="banner" loading="lazy" />{"\n        "}</a>
-                          </div>
-                        </div>
                       </div>
                     </div>
                   </div>
@@ -3080,53 +2551,21 @@ function ImportedNav({ onCloseMenu }: { onCloseMenu: () => void }) {
                   </a>
                   <div className={"thirdlevel-menu-outer-section template-1-icon-with-text"} style={{ minHeight: "558.344px" }}>
                     <div className={"\x6ceft-and-right-container"}>
-                      <div className={"\x6ceft-side "}>
+                      <div className={"\x6ceft-side full-width-left-side"}>
                         <ul className={"thirdlevel-menu"} style={{ left: "-503.578px" }}>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center show"} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Diamond")} id="tq-diamond-metal" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Diamond</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Diamond", { category: "Earrings" })} id="tq-diamond-metal" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Diamond</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Gold")} id="tq-gold-metal" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Gold</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Gold", { category: "Earrings" })} id="tq-gold-metal" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Gold</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Platinum Metal")} id="tq-platinum-metal" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Platinum Metal</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Platinum Metal", { category: "Earrings" })} id="tq-platinum-metal" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Platinum Metal</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Rose Gold")} id="tq-rose-metal" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Rose Gold</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Rose Gold", { category: "Earrings" })} id="tq-rose-metal" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Rose Gold</span>{"\n                                                "}</a>
                           </li>
                         </ul>
-                        <div className={"banner \x62ottom-category-banner-section"}>
-                          <div className={"desktop"}>
-                            <div className={"\x63ontent-image-vertical-banner"}>
-                              <div className={"image-content-contaier"}>
-                                <div className={"img-container"}>
-                                  <img src="/site-assets/58bc918b195e8dd1.webp" data-pj-fill="" alt="banner" loading="lazy" />
-                                </div>
-                                <div className={"content"}>
-                                  <h3>Earrings for You — Crafted with Precision, Designed for Elegance.</h3>
-                                  <p>Explore 3500+ Stunning Styles.</p>
-                                </div>
-                              </div>
-                              <a className={"custom-btn"} href={menuUrl("All Earrings")}> View All</a>
-                            </div>
-                          </div>
-                          <div className={"mobile"}>
-                            <a className={"\x77-100 \x68-100"} href={menuUrl("banner")}>
-                              <img src="/site-assets/685b7911d5b22c8a.webp" data-pj-fill="" alt="banner" className={"single-img"} loading="lazy" />
-                            </a>
-                          </div>
-                        </div>
-                      </div>
-                      <div className={"\x72ight-side \x72ight-side-category-banner-section"} style={{ minHeight: "558.344px" }}>
-                        <div className={"desktop"}>
-                          <div className={"image-text-container"}>
-                            <img src="/site-assets/884158cbbb5d448f.jpg" data-pj-fill="" alt="banner" className={"image-pointer"} loading="lazy" />
-                            <h3>Singular brilliance, infinite charm</h3>
-                            <a className={"custom-btn"} href={menuUrl("All Earrings")} style={{ color: "#954648", minHeight: "auto", padding: "0", width: "fit-content", fontWeight: "400", textDecoration: "underline", marginLeft: "15px" }}>Shop
-                              now
-                              <img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" alt="banner" loading="lazy" />{"\n        "}</a>
-                          </div>
-                        </div>
                       </div>
                     </div>
                   </div>
@@ -3142,7 +2581,7 @@ function ImportedNav({ onCloseMenu }: { onCloseMenu: () => void }) {
                   </a>
                   <div className={"thirdlevel-menu-outer-section template-1-icon-with-text"} style={{ minHeight: "558.344px" }}>
                     <div className={"\x6ceft-and-right-container"}>
-                      <div className={"\x6ceft-side "}>
+                      <div className={"\x6ceft-side full-width-left-side"}>
                         <ul className={"thirdlevel-menu"} style={{ left: "-633.469px" }}>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center show"} role="presentation">
                             <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Dailywear Jewellery")} id="tq-all-dailywear" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Dailywear Jewellery</span>{"\n                                                "}</a>
@@ -3163,38 +2602,6 @@ function ImportedNav({ onCloseMenu }: { onCloseMenu: () => void }) {
                             <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Dailywear Pendants")} id="tq-dailywear-pendants" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Dailywear Pendants</span>{"\n                                                "}</a>
                           </li>
                         </ul>
-                        <div className={"banner \x62ottom-category-banner-section"}>
-                          <div className={"desktop"}>
-                            <div className={"\x63ontent-image-vertical-banner"}>
-                              <div className={"image-content-contaier"}>
-                                <div className={"img-container"}>
-                                  <img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" alt="banner" loading="lazy" />
-                                </div>
-                                <div className={"content"}>
-                                  <h3>From Everyday Glow to Extraordinary Sparkle.</h3>
-                                  <p>3000+ Designs Await.</p>
-                                </div>
-                              </div>
-                              <a className={"custom-btn"} href={menuUrl("Dailywear Jewellery")}> View All</a>
-                            </div>
-                          </div>
-                          <div className={"mobile"}>
-                            <a className={"\x77-100 \x68-100"} href={menuUrl("banner")}>
-                              <img src="/site-assets/fcf837a3c8cdcdfe.webp" data-pj-fill="" alt="banner" className={"single-img"} loading="lazy" />
-                            </a>
-                          </div>
-                        </div>
-                      </div>
-                      <div className={"\x72ight-side \x72ight-side-category-banner-section"} style={{ minHeight: "558.344px" }}>
-                        <div className={"desktop"}>
-                          <div className={"image-text-container"}>
-                            <img src="/site-assets/priince-wedding-hero.jpg" data-pj-fill="" alt="banner" className={"image-pointer"} loading="lazy" />
-                            <h3>Effortless style to make everyday sparkle.</h3>
-                            <a className={"custom-btn"} href={menuUrl("Dailywear Jewellery")} style={{ color: "#954648", minHeight: "auto", padding: "0", width: "fit-content", fontWeight: "400", textDecoration: "underline", marginLeft: "15px" }}>Shop
-                              now
-                              <img src="/site-assets/priince-diamond-hero.jpg" data-pj-fill="" alt="banner" loading="lazy" />{"\n        "}</a>
-                          </div>
-                        </div>
                       </div>
                     </div>
                   </div>
@@ -3204,53 +2611,21 @@ function ImportedNav({ onCloseMenu }: { onCloseMenu: () => void }) {
                   </a>
                   <div className={"thirdlevel-menu-outer-section template-2-thumbnail-image-and-text"} style={{ minHeight: "558.344px" }}>
                     <div className={"\x6ceft-and-right-container"}>
-                      <div className={"\x6ceft-side "}>
+                      <div className={"\x6ceft-side full-width-left-side"}>
                         <ul className={"thirdlevel-menu"} style={{ left: "-633.469px" }}>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center show"} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={"/products"} id="tq-25k-dailywear" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>&lt;25K</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("<25K")} id="tq-25k-dailywear" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>&lt;25K</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={"/products"} id="tq-25k-50k-dailywear" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>25K - 50K</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("25K - 50K")} id="tq-25k-50k-dailywear" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>25K - 50K</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={"/products"} id="tq-50k-1l-dailywear" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>50K - 1L</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("50K - 1L")} id="tq-50k-1l-dailywear" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>50K - 1L</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={"/products"} id="tq-1l-above-dailywear" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>1L &amp; Above</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("1L & Above")} id="tq-1l-above-dailywear" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>1L &amp; Above</span>{"\n                                                "}</a>
                           </li>
                         </ul>
-                        <div className={"banner \x62ottom-category-banner-section"}>
-                          <div className={"desktop"}>
-                            <div className={"\x63ontent-image-vertical-banner"}>
-                              <div className={"image-content-contaier"}>
-                                <div className={"img-container"}>
-                                  <img src="/site-assets/bd489986e613719f.webp" data-pj-fill="" alt="banner" loading="lazy" />
-                                </div>
-                                <div className={"content"}>
-                                  <h3>From Everyday Glow to Extraordinary Sparkle.</h3>
-                                  <p>3000+ Designs Await.</p>
-                                </div>
-                              </div>
-                              <a className={"custom-btn"} href={menuUrl("Dailywear Jewellery")}> View All</a>
-                            </div>
-                          </div>
-                          <div className={"mobile"}>
-                            <a className={"\x77-100 \x68-100"} href={menuUrl("banner")}>
-                              <img src="/site-assets/56c04a6582edfa00.jpg" data-pj-fill="" alt="banner" className={"single-img"} loading="lazy" />
-                            </a>
-                          </div>
-                        </div>
-                      </div>
-                      <div className={"\x72ight-side \x72ight-side-category-banner-section"} style={{ minHeight: "558.344px" }}>
-                        <div className={"desktop"}>
-                          <div className={"image-text-container"}>
-                            <img src="/site-assets/68f2d20fbdc5ebf9.jpg" data-pj-fill="" alt="banner" className={"image-pointer"} loading="lazy" />
-                            <h3>Effortless style to make everyday sparkle.</h3>
-                            <a className={"custom-btn"} href={menuUrl("Dailywear Jewellery")} style={{ color: "#954648", minHeight: "auto", padding: "0", width: "fit-content", fontWeight: "400", textDecoration: "underline", marginLeft: "15px" }}>Shop
-                              now
-                              <img src="/site-assets/58bc918b195e8dd1.webp" data-pj-fill="" alt="banner" loading="lazy" />{"\n        "}</a>
-                          </div>
-                        </div>
                       </div>
                     </div>
                   </div>
@@ -3260,53 +2635,21 @@ function ImportedNav({ onCloseMenu }: { onCloseMenu: () => void }) {
                   </a>
                   <div className={"thirdlevel-menu-outer-section template-2-thumbnail-image-and-text"} style={{ minHeight: "558.344px" }}>
                     <div className={"\x6ceft-and-right-container"}>
-                      <div className={"\x6ceft-side "}>
+                      <div className={"\x6ceft-side full-width-left-side"}>
                         <ul className={"thirdlevel-menu"} style={{ left: "-633.469px" }}>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center show"} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={"/products"} id="tq-dailywear-office-wear" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Office Wear</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Office Wear")} id="tq-dailywear-office-wear" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Office Wear</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={"/products"} id="tq-dailywear-modern-wear" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Modern Wear</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Modern Wear")} id="tq-dailywear-modern-wear" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Modern Wear</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={"/products"} id="tq-dailywear-casual-wear" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Casual Wear</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Casual Wear")} id="tq-dailywear-casual-wear" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Casual Wear</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={"/products"} id="tq-dailywear-traditional-wear" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Traditional Wear</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Traditional Wear")} id="tq-dailywear-traditional-wear" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Traditional Wear</span>{"\n                                                "}</a>
                           </li>
                         </ul>
-                        <div className={"banner \x62ottom-category-banner-section"}>
-                          <div className={"desktop"}>
-                            <div className={"\x63ontent-image-vertical-banner"}>
-                              <div className={"image-content-contaier"}>
-                                <div className={"img-container"}>
-                                  <img src="/site-assets/685b7911d5b22c8a.webp" data-pj-fill="" alt="banner" loading="lazy" />
-                                </div>
-                                <div className={"content"}>
-                                  <h3>From Everyday Glow to Extraordinary Sparkle.</h3>
-                                  <p>3000+ Designs Await.</p>
-                                </div>
-                              </div>
-                              <a className={"custom-btn"} href={menuUrl("Dailywear Jewellery")}> View All</a>
-                            </div>
-                          </div>
-                          <div className={"mobile"}>
-                            <a className={"\x77-100 \x68-100"} href={menuUrl("banner")}>
-                              <img src="/site-assets/884158cbbb5d448f.jpg" data-pj-fill="" alt="banner" className={"single-img"} loading="lazy" />
-                            </a>
-                          </div>
-                        </div>
-                      </div>
-                      <div className={"\x72ight-side \x72ight-side-category-banner-section"} style={{ minHeight: "558.344px" }}>
-                        <div className={"desktop"}>
-                          <div className={"image-text-container"}>
-                            <img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" alt="banner" className={"image-pointer"} loading="lazy" />
-                            <h3>Effortless style to make everyday sparkle.</h3>
-                            <a className={"custom-btn"} href={menuUrl("Dailywear Jewellery")} style={{ color: "#954648", minHeight: "auto", padding: "0", width: "fit-content", fontWeight: "400", textDecoration: "underline", marginLeft: "15px" }}>Shop
-                              now
-                              <img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" alt="banner" loading="lazy" />{"\n        "}</a>
-                          </div>
-                        </div>
                       </div>
                     </div>
                   </div>
@@ -3316,10 +2659,10 @@ function ImportedNav({ onCloseMenu }: { onCloseMenu: () => void }) {
                   </a>
                   <div className={"thirdlevel-menu-outer-section template-2-thumbnail-image-and-text"} style={{ minHeight: "558.344px" }}>
                     <div className={"\x6ceft-and-right-container"}>
-                      <div className={"\x6ceft-side "}>
+                      <div className={"\x6ceft-side full-width-left-side"}>
                         <ul className={"thirdlevel-menu"} style={{ left: "-633.469px" }}>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center show"} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={"/products"} id="tq-dailywear-women" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Women</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Women")} id="tq-dailywear-women" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Women</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
                             <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Men")} id="tq-dailywear-men" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Men</span>{"\n                                                "}</a>
@@ -3328,38 +2671,6 @@ function ImportedNav({ onCloseMenu }: { onCloseMenu: () => void }) {
                             <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Kids & Teens")} id="tq-dailywear-kids" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Kids &amp; Teens</span>{"\n                                                "}</a>
                           </li>
                         </ul>
-                        <div className={"banner \x62ottom-category-banner-section"}>
-                          <div className={"desktop"}>
-                            <div className={"\x63ontent-image-vertical-banner"}>
-                              <div className={"image-content-contaier"}>
-                                <div className={"img-container"}>
-                                  <img src="/site-assets/fcf837a3c8cdcdfe.webp" data-pj-fill="" alt="banner" loading="lazy" />
-                                </div>
-                                <div className={"content"}>
-                                  <h3>From Everyday Glow to Extraordinary Sparkle.</h3>
-                                  <p>3000+ Designs Await.</p>
-                                </div>
-                              </div>
-                              <a className={"custom-btn"} href={menuUrl("Dailywear Jewellery")}> View All</a>
-                            </div>
-                          </div>
-                          <div className={"mobile"}>
-                            <a className={"\x77-100 \x68-100"} href={menuUrl("banner")}>
-                              <img src="/site-assets/priince-wedding-hero.jpg" data-pj-fill="" alt="banner" className={"single-img"} loading="lazy" />
-                            </a>
-                          </div>
-                        </div>
-                      </div>
-                      <div className={"\x72ight-side \x72ight-side-category-banner-section"} style={{ minHeight: "558.344px" }}>
-                        <div className={"desktop"}>
-                          <div className={"image-text-container"}>
-                            <img src="/site-assets/priince-diamond-hero.jpg" data-pj-fill="" alt="banner" className={"image-pointer"} loading="lazy" />
-                            <h3>Effortless style to make everyday sparkle.</h3>
-                            <a className={"custom-btn"} href={menuUrl("Dailywear Jewellery")} style={{ color: "#954648", minHeight: "auto", padding: "0", width: "fit-content", fontWeight: "400", textDecoration: "underline", marginLeft: "15px" }}>Shop
-                              now
-                              <img src="/site-assets/bd489986e613719f.webp" data-pj-fill="" alt="banner" loading="lazy" />{"\n        "}</a>
-                          </div>
-                        </div>
                       </div>
                     </div>
                   </div>
@@ -3375,7 +2686,7 @@ function ImportedNav({ onCloseMenu }: { onCloseMenu: () => void }) {
                   </a>
                   <div className={"thirdlevel-menu-outer-section template-1-icon-with-text"} style={{ minHeight: "558.344px" }}>
                     <div className={"\x6ceft-and-right-container"}>
-                      <div className={"\x6ceft-side "}>
+                      <div className={"\x6ceft-side full-width-left-side"}>
                         <ul className={"thirdlevel-menu"} style={{ left: "-780.875px" }}>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center show"} role="presentation">
                             <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Gemstone")} id="tq-gemstone-metal" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Gemstone</span>{"\n                                                "}</a>
@@ -3397,22 +2708,6 @@ function ImportedNav({ onCloseMenu }: { onCloseMenu: () => void }) {
                           </li>
                         </ul>
                       </div>
-                      <div className={"\x72ight-side \x72ight-side-category-banner-section"} style={{ minHeight: "558.344px" }}>
-                        <div className={"mobile"}>
-                          <a className={"\x77-100 \x68-100"} href={menuUrl("banner")}>
-                            <img src="/site-assets/56c04a6582edfa00.jpg" data-pj-fill="" alt="banner" className={"single-img"} loading="lazy" />
-                          </a>
-                        </div>
-                        <div className={"desktop"}>
-                          <div className={"image-text-container"}>
-                            <img src="/site-assets/68f2d20fbdc5ebf9.jpg" data-pj-fill="" alt="banner" className={"image-pointer"} loading="lazy" />
-                            <h3>Natural gemstones, vibrant colours</h3>
-                            <a className={"custom-btn"} href={menuUrl("Gemstone")} style={{ color: "#954648", minHeight: "auto", padding: "0", width: "fit-content", fontWeight: "400", textDecoration: "underline", marginLeft: "15px" }}>Explore
-                              now
-                              <img src="/site-assets/58bc918b195e8dd1.webp" data-pj-fill="" alt="banner" loading="lazy" />{"\n        "}</a>
-                          </div>
-                        </div>
-                      </div>
                     </div>
                   </div>
                 </li>
@@ -3433,31 +2728,24 @@ function ImportedNav({ onCloseMenu }: { onCloseMenu: () => void }) {
                             <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("All Rivaah")} id="tq-all-rivaah" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>All Rivaah</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={"/products"} id="tq-rivaah-choker" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Wedding Choker</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Necklaces")} id="tq-rivaah-choker" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Wedding Choker</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={"/products"} id="tq-rivaah-haram" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Wedding Haram</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Necklaces")} id="tq-rivaah-haram" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Wedding Haram</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={"/products"} id="tq-rivaah-bangles" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Wedding Bangles</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Bangles")} id="tq-rivaah-bangles" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Wedding Bangles</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={"/products"} id="tq-rivaah-diamond" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Wedding Diamond</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Diamond")} id="tq-rivaah-diamond" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Wedding Diamond</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={"/products"} id="tq-rivaah-mangalsutra" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Wedding Mangalsutra</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Mangalsutra")} id="tq-rivaah-mangalsutra" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Wedding Mangalsutra</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={"/products"} id="tq-rivaah-accessories" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Accessories</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Wedding")} id="tq-rivaah-accessories" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Accessories</span>{"\n                                                "}</a>
                           </li>
                         </ul>
-                        <div className={"banner \x62ottom-category-banner-section"}>
-                          <div className={"mobile"}>
-                            <a className={"\x77-100 \x68-100"} href={menuUrl("banner")}>
-                              <img src="/site-assets/685b7911d5b22c8a.webp" data-pj-fill="" alt="banner" className={"single-img"} loading="lazy" />
-                            </a>
-                          </div>
-                        </div>
                       </div>
                     </div>
                   </div>
@@ -3497,13 +2785,6 @@ function ImportedNav({ onCloseMenu }: { onCloseMenu: () => void }) {
                             <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Telugu Bride")} id="clp-telugu-bride" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Telugu Bride</span>{"\n                                                "}</a>
                           </li>
                         </ul>
-                        <div className={"banner \x62ottom-category-banner-section"}>
-                          <div className={"mobile"}>
-                            <a className={"\x77-100 \x68-100"} href={menuUrl("banner")}>
-                              <img src="/site-assets/884158cbbb5d448f.jpg" data-pj-fill="" alt="banner" className={"single-img"} loading="lazy" />
-                            </a>
-                          </div>
-                        </div>
                       </div>
                     </div>
                   </div>
@@ -3516,28 +2797,21 @@ function ImportedNav({ onCloseMenu }: { onCloseMenu: () => void }) {
                       <div className={"\x6ceft-side full-width-left-side"}>
                         <ul className={"thirdlevel-menu"} style={{ left: "-925.75px" }}>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center show"} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={"/products"} id="tq-rivaah-plain-gold" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Plain Gold</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Gold")} id="tq-rivaah-plain-gold" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Plain Gold</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={"/products"} id="tq-rivaah-pjws" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Plain Jewellery With Stones</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Diamond")} id="tq-rivaah-pjws" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Plain Jewellery With Stones</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
                             <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Glass Kundan")} id="tq-rivaah-glass-kundan" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Glass Kundan</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={"/products"} id="tq-rivaah-jwg" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Jewellery With Gemstones</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Gemstone")} id="tq-rivaah-jwg" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Jewellery With Gemstones</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
                             <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Polki")} id="tq-rivaah-polki" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Polki</span>{"\n                                                "}</a>
                           </li>
                         </ul>
-                        <div className={"banner \x62ottom-category-banner-section"}>
-                          <div className={"mobile"}>
-                            <a className={"\x77-100 \x68-100"} href={menuUrl("banner")}>
-                              <img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" alt="banner" className={"single-img"} loading="lazy" />
-                            </a>
-                          </div>
-                        </div>
                       </div>
                     </div>
                   </div>
@@ -3549,13 +2823,6 @@ function ImportedNav({ onCloseMenu }: { onCloseMenu: () => void }) {
                     <div className={"\x6ceft-and-right-container"}>
                       <div className={"\x6ceft-side full-width-left-side"}>
                         <ul className={"thirdlevel-menu"} style={{ left: "-925.75px" }} />
-                        <div className={"banner \x62ottom-category-banner-section"}>
-                          <div className={"mobile"}>
-                            <a className={"\x77-100 \x68-100"} href={menuUrl("banner")}>
-                              <img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" alt="banner" className={"single-img"} loading="lazy" />
-                            </a>
-                          </div>
-                        </div>
                       </div>
                     </div>
                   </div>
@@ -3571,7 +2838,7 @@ function ImportedNav({ onCloseMenu }: { onCloseMenu: () => void }) {
                   </a>
                   <div className={"thirdlevel-menu-outer-section template-2-thumbnail-image-and-text"} style={{ minHeight: "558.344px" }}>
                     <div className={"\x6ceft-and-right-container"}>
-                      <div className={"\x6ceft-side "}>
+                      <div className={"\x6ceft-side full-width-left-side"}>
                         <ul className={"thirdlevel-menu"} style={{ left: "-1059.61px" }}>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center show"} role="presentation">
                             <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Her")} id="tq-gift-her" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Her</span>{"\n                                                "}</a>
@@ -3583,34 +2850,6 @@ function ImportedNav({ onCloseMenu }: { onCloseMenu: () => void }) {
                             <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Kids")} id="tq-gift-kids" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Kids</span>{"\n                                                "}</a>
                           </li>
                         </ul>
-                        <div className={"banner \x62ottom-category-banner-section"}>
-                          <div className={"desktop"}>
-                            <div className={"\x63ontent-image-vertical-banner"}>
-                              <div className={"image-content-contaier"}>
-                                <div className={"img-container"}>
-                                  <img src="/site-assets/fcf837a3c8cdcdfe.webp" data-pj-fill="" alt="banner" loading="lazy" />
-                                </div>
-                                <div className={"content"}>
-                                  <h3>Celebrate life’s joys with Priince Jewellers.</h3>
-                                  <p>Find the jewellery for all occasions and celebrations here.</p>
-                                </div>
-                              </div>
-                              <a className={"custom-btn"} href={menuUrl("All Rivaah")}> View All</a>
-                            </div>
-                          </div>
-                          <div className={"mobile"}>
-                            <a className={"\x77-100 \x68-100"} href={menuUrl("banner")}>
-                              <img src="/site-assets/priince-wedding-hero.jpg" data-pj-fill="" alt="banner" className={"single-img"} loading="lazy" />
-                            </a>
-                          </div>
-                        </div>
-                      </div>
-                      <div className={"\x72ight-side \x72ight-side-category-banner-section"} style={{ minHeight: "558.344px" }}>
-                        <div className={"desktop"}>
-                          <div className={"image-text-container"}>
-                            <img src="/site-assets/priince-diamond-hero.jpg" data-pj-fill="" alt="banner" className={"image-pointer"} loading="lazy" />
-                          </div>
-                        </div>
                       </div>
                     </div>
                   </div>
@@ -3620,7 +2859,7 @@ function ImportedNav({ onCloseMenu }: { onCloseMenu: () => void }) {
                   </a>
                   <div className={"thirdlevel-menu-outer-section template-2-thumbnail-image-and-text"} style={{ minHeight: "558.344px" }}>
                     <div className={"\x6ceft-and-right-container"}>
-                      <div className={"\x6ceft-side "}>
+                      <div className={"\x6ceft-side full-width-left-side"}>
                         <ul className={"thirdlevel-menu"} style={{ left: "-1059.61px" }}>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center show"} role="presentation">
                             <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Priince Jewellers Gift Card")} id="" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Priince Jewellers Gift Card</span>{"\n                                                "}</a>
@@ -3629,34 +2868,6 @@ function ImportedNav({ onCloseMenu }: { onCloseMenu: () => void }) {
                             <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Priince Jewellers E-Gift Card")} id="" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Priince Jewellers E-Gift Card</span>{"\n                                                "}</a>
                           </li>
                         </ul>
-                        <div className={"banner \x62ottom-category-banner-section"}>
-                          <div className={"desktop"}>
-                            <div className={"\x63ontent-image-vertical-banner"}>
-                              <div className={"image-content-contaier"}>
-                                <div className={"img-container"}>
-                                  <img src="/site-assets/bd489986e613719f.webp" data-pj-fill="" alt="banner" loading="lazy" />
-                                </div>
-                                <div className={"content"}>
-                                  <h3>Celebrate life’s joys with Priince Jewellers.</h3>
-                                  <p>Find the jewellery for all occasions and celebrations here.</p>
-                                </div>
-                              </div>
-                              <a className={"custom-btn"} href={menuUrl("All Rivaah")}> View All</a>
-                            </div>
-                          </div>
-                          <div className={"mobile"}>
-                            <a className={"\x77-100 \x68-100"} href={menuUrl("banner")}>
-                              <img src="/site-assets/56c04a6582edfa00.jpg" data-pj-fill="" alt="banner" className={"single-img"} loading="lazy" />
-                            </a>
-                          </div>
-                        </div>
-                      </div>
-                      <div className={"\x72ight-side \x72ight-side-category-banner-section"} style={{ minHeight: "558.344px" }}>
-                        <div className={"desktop"}>
-                          <div className={"image-text-container"}>
-                            <img src="/site-assets/68f2d20fbdc5ebf9.jpg" data-pj-fill="" alt="banner" className={"image-pointer"} loading="lazy" />
-                          </div>
-                        </div>
                       </div>
                     </div>
                   </div>
@@ -3666,49 +2877,21 @@ function ImportedNav({ onCloseMenu }: { onCloseMenu: () => void }) {
                   </a>
                   <div className={"thirdlevel-menu-outer-section template-2-thumbnail-image-and-text"} style={{ minHeight: "558.344px" }}>
                     <div className={"\x6ceft-and-right-container"}>
-                      <div className={"\x6ceft-side "}>
+                      <div className={"\x6ceft-side full-width-left-side"}>
                         <ul className={"thirdlevel-menu"} style={{ left: "-1059.61px" }}>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center show"} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={"/products"} id="tq-25k-gifting" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>&lt;25K</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("<25K")} id="tq-25k-gifting" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>&lt;25K</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={"/products"} id="tq-25k-50k-gifting" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>25K - 50K</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("25K - 50K")} id="tq-25k-50k-gifting" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>25K - 50K</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-1 column-header-color-2 "} href={"/products"} id="tq-50k-1l-gifting" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>50K - 1L</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-1 column-header-color-2 "} href={menuUrl("50K - 1L")} id="tq-50k-1l-gifting" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>50K - 1L</span>{"\n                                                "}</a>
                           </li>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center "} role="presentation">
-                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-1 column-header-color-2 "} href={"/products"} id="tq-1L-above-gifting" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>1L &amp; Above</span>{"\n                                                "}</a>
+                            <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-1 column-header-color-2 "} href={menuUrl("1L & Above")} id="tq-1L-above-gifting" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/e2ae71b85eebf941.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>1L &amp; Above</span>{"\n                                                "}</a>
                           </li>
                         </ul>
-                        <div className={"banner \x62ottom-category-banner-section"}>
-                          <div className={"desktop"}>
-                            <div className={"\x63ontent-image-vertical-banner"}>
-                              <div className={"image-content-contaier"}>
-                                <div className={"img-container"}>
-                                  <img src="/site-assets/58bc918b195e8dd1.webp" data-pj-fill="" alt="banner" loading="lazy" />
-                                </div>
-                                <div className={"content"}>
-                                  <h3>Celebrate life’s joys with Priince Jewellers.</h3>
-                                  <p>Find the jewellery for all occasions and celebrations here.</p>
-                                </div>
-                              </div>
-                              <a className={"custom-btn"} href={menuUrl("All Rivaah")}> View All</a>
-                            </div>
-                          </div>
-                          <div className={"mobile"}>
-                            <a className={"\x77-100 \x68-100"} href={menuUrl("banner")}>
-                              <img src="/site-assets/685b7911d5b22c8a.webp" data-pj-fill="" alt="banner" className={"single-img"} loading="lazy" />
-                            </a>
-                          </div>
-                        </div>
-                      </div>
-                      <div className={"\x72ight-side \x72ight-side-category-banner-section"} style={{ minHeight: "558.344px" }}>
-                        <div className={"desktop"}>
-                          <div className={"image-text-container"}>
-                            <img src="/site-assets/884158cbbb5d448f.jpg" data-pj-fill="" alt="banner" className={"image-pointer"} loading="lazy" />
-                          </div>
-                        </div>
                       </div>
                     </div>
                   </div>
@@ -3718,7 +2901,7 @@ function ImportedNav({ onCloseMenu }: { onCloseMenu: () => void }) {
                   </a>
                   <div className={"thirdlevel-menu-outer-section template-2-thumbnail-image-and-text"} style={{ minHeight: "558.344px" }}>
                     <div className={"\x6ceft-and-right-container"}>
-                      <div className={"\x6ceft-side "}>
+                      <div className={"\x6ceft-side full-width-left-side"}>
                         <ul className={"thirdlevel-menu"} style={{ left: "-1059.61px" }}>
                           <li className={"dropdown-item dropdown thirdlevel-menu-item  \x70y-0 \x61lign-items-center show"} role="presentation">
                             <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Wedding")} id="tq-gift-wedding" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Wedding</span>{"\n                                                "}</a>
@@ -3733,34 +2916,6 @@ function ImportedNav({ onCloseMenu }: { onCloseMenu: () => void }) {
                             <a className={"dropdown-link menu \x70-0 thirdlevel-menu-item-nav column-header-font-2 column-header-color-2 "} href={menuUrl("Auspicious")} id="tq-auspicious-occasions" rel="noopener" role="menuitem" tabIndex={0} target="">{"\n                                                    "}<img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" className={"category-thumbnail"} alt="" height="30" width="30" />{" \n                                                    "}<span className={"name"}>Auspicious</span>{"\n                                                "}</a>
                           </li>
                         </ul>
-                        <div className={"banner \x62ottom-category-banner-section"}>
-                          <div className={"desktop"}>
-                            <div className={"\x63ontent-image-vertical-banner"}>
-                              <div className={"image-content-contaier"}>
-                                <div className={"img-container"}>
-                                  <img src="/site-assets/2efd015d36c9487c.jpg" data-pj-fill="" alt="banner" loading="lazy" />
-                                </div>
-                                <div className={"content"}>
-                                  <h3>Celebrate life’s joys with Priince Jewellers.</h3>
-                                  <p>Find the jewellery for all occasions and celebrations here.</p>
-                                </div>
-                              </div>
-                              <a className={"custom-btn"} href={menuUrl("All Rivaah")}> View All</a>
-                            </div>
-                          </div>
-                          <div className={"mobile"}>
-                            <a className={"\x77-100 \x68-100"} href={menuUrl("banner")}>
-                              <img src="/site-assets/c80e52c2d02b4588.jpg" data-pj-fill="" alt="banner" className={"single-img"} loading="lazy" />
-                            </a>
-                          </div>
-                        </div>
-                      </div>
-                      <div className={"\x72ight-side \x72ight-side-category-banner-section"} style={{ minHeight: "558.344px" }}>
-                        <div className={"desktop"}>
-                          <div className={"image-text-container"}>
-                            <img src="/site-assets/fcf837a3c8cdcdfe.webp" data-pj-fill="" alt="banner" className={"image-pointer"} loading="lazy" />
-                          </div>
-                        </div>
                       </div>
                     </div>
                   </div>
@@ -3770,38 +2925,10 @@ function ImportedNav({ onCloseMenu }: { onCloseMenu: () => void }) {
                   </a>
                   <div className={"thirdlevel-menu-outer-section template-2-thumbnail-image-and-text"} style={{ minHeight: "558.344px" }}>
                     <div className={"\x6ceft-and-right-container"}>
-                      <div className={"\x6ceft-side "}>
+                      <div className={"\x6ceft-side full-width-left-side"}>
                         <ul className={"thirdlevel-menu"} style={{ left: "-1059.61px" }}>
 
                         </ul>
-                        <div className={"banner \x62ottom-category-banner-section"}>
-                          <div className={"desktop"}>
-                            <div className={"\x63ontent-image-vertical-banner"}>
-                              <div className={"image-content-contaier"}>
-                                <div className={"img-container"}>
-                                  <img src="/site-assets/priince-wedding-hero.jpg" data-pj-fill="" alt="banner" loading="lazy" />
-                                </div>
-                                <div className={"content"}>
-                                  <h3>Celebrate life’s joys with Priince Jewellers.</h3>
-                                  <p>Find the jewellery for all occasions and celebrations here.</p>
-                                </div>
-                              </div>
-                              <a className={"custom-btn"} href={menuUrl("All Rivaah")}> View All</a>
-                            </div>
-                          </div>
-                          <div className={"mobile"}>
-                            <a className={"\x77-100 \x68-100"} href={menuUrl("banner")}>
-                              <img src="/site-assets/priince-diamond-hero.jpg" data-pj-fill="" alt="banner" className={"single-img"} loading="lazy" />
-                            </a>
-                          </div>
-                        </div>
-                      </div>
-                      <div className={"\x72ight-side \x72ight-side-category-banner-section"} style={{ minHeight: "558.344px" }}>
-                        <div className={"desktop"}>
-                          <div className={"image-text-container"}>
-                            <img src="/site-assets/bd489986e613719f.webp" data-pj-fill="" alt="banner" className={"image-pointer"} loading="lazy" />
-                          </div>
-                        </div>
                       </div>
                     </div>
                   </div>

@@ -17124,10 +17124,10 @@ header .bottomHeader { margin-top: 77px !important; }
   display: grid !important;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
   align-items: stretch !important;
-  gap: 20px !important;
-  max-width: 1280px !important;
+  gap: 18px !important;
+  max-width: 1324px !important;
   width: 100% !important;
-  padding: 0 24px !important;
+  padding: 0 7px !important;
   margin: 0 auto !important;
 }
 
@@ -17138,11 +17138,12 @@ header .bottomHeader { margin-top: 77px !important; }
   max-width: 100% !important;
   min-width: 0 !important;
   height: 100% !important;
+  min-height: 360px !important;
   border-radius: 20px !important;
   order: 1 !important;
   box-sizing: border-box !important;
-  padding-top: 34px !important;
-  padding-bottom: 118px !important;
+  padding-top: 56px !important;
+  padding-bottom: 146px !important;
 }
 
 /* 2. Exchange Card Container */
@@ -17165,7 +17166,7 @@ header .bottomHeader { margin-top: 77px !important; }
   justify-content: center !important;
   box-sizing: border-box !important;
   isolation: isolate !important;
-  min-height: 260px !important;
+  min-height: 360px !important;
 }
 
 /* 3. Full Background Image */
@@ -17334,8 +17335,13 @@ header .bottomHeader { margin-top: 77px !important; }
 @media only screen and (max-width: 1400px) {
   .homepage-gift-of-choice-and-exchange-section .gift-section,
   .gift-section {
-    padding-top: 32px !important;
-    padding-bottom: 114px !important;
+    padding-top: 52px !important;
+    padding-bottom: 142px !important;
+    min-height: 350px !important;
+  }
+  .homepage-gift-of-choice-and-exchange-section .exchange-section,
+  .exchange-section {
+    min-height: 350px !important;
   }
   .gift-section::after { height: 28px !important; bottom: 70px !important; }
   .gift-section a.gift-cta {

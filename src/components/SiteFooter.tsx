@@ -137,16 +137,19 @@ export function SiteFooter() {
             <div className="pj-footer-col-contact">
               <div className="pj-footer-contact-group">
                 <h2 className="pj-footer-heading">Contact Us</h2>
-                {/* Change href to "tel:..." in src/config/footerConfig.ts */}
-                <a href={tollFreeLink.href} onClick={handleFooterClick} className="pj-footer-link">
+                <a href={tollFreeLink.href} className="pj-footer-link">
                   {tollFreeLink.label}
                 </a>
               </div>
 
               <div className="pj-footer-contact-group">
                 <h2 className="pj-footer-heading">Chat With Us</h2>
-                {/* Change href to "https://wa.me/..." in src/config/footerConfig.ts */}
-                <a href={whatsappNumberLink.href} onClick={handleFooterClick} className="pj-footer-link">
+                <a
+                  href={whatsappNumberLink.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="pj-footer-link"
+                >
                   {whatsappNumberLink.label}
                 </a>
               </div>
@@ -154,17 +157,22 @@ export function SiteFooter() {
               <hr className="pj-footer-short-divider" />
 
               <div className="pj-footer-chat-icons" aria-label="Chat options">
-                {chatIcons.map((item) => (
-                  <a
-                    key={item.id}
-                    href={item.href}
-                    onClick={handleFooterClick}
-                    aria-label={item.label}
-                    className="pj-footer-icon-btn"
-                  >
-                    {renderChatIcon(item.id)}
-                  </a>
-                ))}
+                {chatIcons.map((item) => {
+                  const isWhatsapp = item.id === "chat-whatsapp";
+                  return (
+                    <a
+                      key={item.id}
+                      href={item.href}
+                      onClick={isWhatsapp ? undefined : handleFooterClick}
+                      target={isWhatsapp ? "_blank" : undefined}
+                      rel={isWhatsapp ? "noopener noreferrer" : undefined}
+                      aria-label={item.label}
+                      className="pj-footer-icon-btn"
+                    >
+                      {renderChatIcon(item.id)}
+                    </a>
+                  );
+                })}
               </div>
             </div>
           </div>

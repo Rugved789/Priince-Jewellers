@@ -2,18 +2,20 @@ import { useEffect, useState } from 'react';
 import { useServerFn } from '@tanstack/react-start';
 import { useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
-import { LogOut, Plus, Trash2, Save, Upload, Pencil, Package, Images, BadgePercent, ContactRound } from 'lucide-react';
+import { LogOut, Plus, Trash2, Save, Upload, Pencil, Package, Images, BadgePercent, ContactRound, Coins } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
 import { checkAdmin, saveStore } from '@/lib/store.functions';
 import { useStore } from './StoreProvider';
 import { settingsSchema, productSchema, type StoreSettings } from '@/lib/store-schema';
+import { AdminRatesSection } from './AdminRatesSection';
 
 const blank = { slug: '', name: '', category: 'Rings', metal: 'Gold', price: 0, weight: '', image: '', description: '', in_stock: true };
 const field = 'admin-field';
 const sections = [
   { label: 'Products', icon: Package },
+  { label: 'Gold & Silver Rates', icon: Coins },
   { label: 'Slideshow', icon: Images },
   { label: 'Offer', icon: BadgePercent },
   { label: 'Contact', icon: ContactRound },
@@ -146,6 +148,8 @@ export function AdminCenter() {
             </form>}
             <div className="overflow-x-auto border-y border-border"><table className="w-full min-w-[560px] text-left text-sm"><thead><tr className="border-b border-border text-muted-foreground"><th className="p-3 font-medium">Product</th><th className="p-3 font-medium">Price</th><th className="p-3 font-medium">Availability</th><th className="p-3 font-medium">Actions</th></tr></thead><tbody>{store.rawProducts.map(item => <tr key={item.slug} className="border-b border-border last:border-0"><td className="p-3 font-medium">{item.name}<span className="mt-1 block text-xs font-normal text-muted-foreground">{item.category} · {item.metal}</span></td><td className="p-3">₹{item.price.toLocaleString('en-IN')}</td><td className="p-3"><label className="flex items-center gap-2"><input aria-label={`In stock: ${item.name}`} type="checkbox" checked={item.in_stock} disabled={busy} onChange={() => commit({ kind: 'product', product: productSchema.parse({ ...item, in_stock: !item.in_stock }) })} />{item.in_stock ? 'In stock' : 'Out of stock'}</label></td><td className="p-3"><div className="flex gap-1"><Button aria-label={`Edit ${item.name}`} variant="ghost" size="icon" onClick={() => { setProduct(productSchema.parse(item)); setEditing(true); }}><Pencil /></Button><Button aria-label={`Delete ${item.name}`} variant="ghost" size="icon" disabled={busy} onClick={() => { if (confirm(`Delete ${item.name}?`)) commit({ kind: 'delete', slug: item.slug }); }}><Trash2 /></Button></div></td></tr>)}</tbody></table></div>
           </section>
+        ) : tab === 'Gold & Silver Rates' ? (
+          <AdminRatesSection />
         ) : (
           <form className="max-w-3xl" onSubmit={event => {
             event.preventDefault(); const result = settingsSchema.safeParse(settings);

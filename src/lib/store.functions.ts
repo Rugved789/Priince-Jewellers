@@ -3,7 +3,7 @@ import { createClient } from '@supabase/supabase-js';
 import { z } from 'zod';
 import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
 import { productSchema, settingsSchema } from './store-schema';
-import type { Database } from '@/integrations/supabase/types';
+import type { Database, Json } from '@/integrations/supabase/types';
 import type { Product } from './products';
 
 export const readStore=createServerFn({method:'GET'}).handler(async()=>{
@@ -24,6 +24,13 @@ export const checkAdmin=createServerFn({method:'POST'}).middleware([requireSupab
 const action=z.discriminatedUnion('kind',[z.object({kind:z.literal('product'),product:productSchema}),z.object({kind:z.literal('delete'),slug:z.string().min(1)}),z.object({kind:z.literal('settings'),settings:settingsSchema})]);
 export const saveStore=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).validator(v=>action.parse(v)).handler(async({data,context})=>{
  const {data:allowed,error}=await context.supabase.rpc('has_role',{_user_id:context.userId,_role:'admin'});if(error||!allowed)throw new Error('Administrator access required');
- const result=data.kind==='product'?await context.supabase.from('products').upsert(data.product):data.kind==='delete'?await context.supabase.from('products').delete().eq('slug',data.slug):await context.supabase.from('store_settings').update({settings:data.settings}).eq('id',1);
+ if(data.kind==='settings'){
+  const current=await context.supabase.from('store_settings').select('settings').eq('id',1).maybeSingle();
+  const existing=(current.data?.settings&&typeof current.data.settings==='object'&&!Array.isArray(current.data.settings))?(current.data.settings as Record<string,Json|undefined>):{};
+  const merged:Json={...data.settings,...(data.settings.rates===undefined&&existing['rates']!==undefined?{rates:existing['rates']}:{})};
+  const result=await context.supabase.from('store_settings').update({settings:merged}).eq('id',1);
+  if(result.error)throw new Error('Changes could not be saved');return {ok:true};
+ }
+ const result=data.kind==='product'?await context.supabase.from('products').upsert(data.product):await context.supabase.from('products').delete().eq('slug',data.slug);
  if(result.error)throw new Error('Changes could not be saved');return {ok:true};
 });

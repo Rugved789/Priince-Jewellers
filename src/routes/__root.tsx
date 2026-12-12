@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 
 import { Toaster } from "@/components/ui/sonner";
 import { StoreProvider } from "@/components/StoreProvider";
+import { RatesPopup } from "@/components/RatesPopup";
 import { storeQuery } from "@/lib/store-query";
 import { supabase } from "@/integrations/supabase/client";
 import appCss from "../styles.css?url";
@@ -98,7 +99,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     links: [
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Inter:wght@400;500&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500&display=swap",
       },
       {
         rel: "stylesheet",
@@ -148,7 +149,10 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <StoreProvider initialData={initialData}><Outlet /></StoreProvider>
+      <StoreProvider initialData={initialData}>
+        <Outlet />
+        <RatesPopup />
+      </StoreProvider>
       <Toaster />
     </QueryClientProvider>
   );

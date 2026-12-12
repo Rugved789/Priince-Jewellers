@@ -14,6 +14,69 @@ export type Database = {
   }
   public: {
     Tables: {
+      metal_rates: {
+        Row: {
+          auto_display: boolean
+          created_at: string
+          gold_change_direction: string
+          gold_daily_change: number
+          gold_enabled: boolean
+          gold_price: number
+          gold_purity: string
+          gold_unit: string
+          heading: string
+          id: number
+          is_popup_enabled: boolean
+          silver_change_direction: string
+          silver_daily_change: number
+          silver_enabled: boolean
+          silver_price: number
+          silver_purity: string
+          silver_unit: string
+          updated_at: string
+        }
+        Insert: {
+          auto_display?: boolean
+          created_at?: string
+          gold_change_direction?: string
+          gold_daily_change?: number
+          gold_enabled?: boolean
+          gold_price: number
+          gold_purity?: string
+          gold_unit?: string
+          heading?: string
+          id?: number
+          is_popup_enabled?: boolean
+          silver_change_direction?: string
+          silver_daily_change?: number
+          silver_enabled?: boolean
+          silver_price: number
+          silver_purity?: string
+          silver_unit?: string
+          updated_at?: string
+        }
+        Update: {
+          auto_display?: boolean
+          created_at?: string
+          gold_change_direction?: string
+          gold_daily_change?: number
+          gold_enabled?: boolean
+          gold_price?: number
+          gold_purity?: string
+          gold_unit?: string
+          heading?: string
+          id?: number
+          is_popup_enabled?: boolean
+          silver_change_direction?: string
+          silver_daily_change?: number
+          silver_enabled?: boolean
+          silver_price?: number
+          silver_purity?: string
+          silver_unit?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       products: {
         Row: {
           category: string

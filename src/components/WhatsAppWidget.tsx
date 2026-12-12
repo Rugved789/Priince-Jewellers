@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { FOOTER_CONFIG } from "@/config/footerConfig";
+import { STORE, whatsappLink } from "@/lib/store-info";
+import { useStore } from "./StoreProvider";
 
 /**
  * Floating Chat Widget (fixed bottom-right, mobile + desktop)
@@ -8,16 +10,24 @@ import { FOOTER_CONFIG } from "@/config/footerConfig";
  */
 export function WhatsAppWidget() {
   const [bubbleVisible, setBubbleVisible] = useState(true);
-
-  const handleAvatarClick = () => {
-    // Placeholder handler: connect live chat or WhatsApp URL here later
-  };
+  const { settings } = useStore();
+  const chatHref = whatsappLink(
+    settings.chatMessage || STORE.chatMessage,
+    settings.whatsappNumber || STORE.whatsappNumber,
+  );
 
   return (
     <div className="pj-chat-widget" aria-live="polite">
       {bubbleVisible && (
         <div className="pj-chat-bubble" role="status">
-          <span>{FOOTER_CONFIG.chatPrompt}</span>
+          <a
+            href={chatHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ color: "inherit", textDecoration: "none" }}
+          >
+            {FOOTER_CONFIG.chatPrompt}
+          </a>
           <button
             type="button"
             className="pj-chat-bubble-close"
@@ -29,10 +39,11 @@ export function WhatsAppWidget() {
         </div>
       )}
 
-      <button
-        type="button"
-        onClick={handleAvatarClick}
-        aria-label="Open chat assistant"
+      <a
+        href={chatHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat with us on WhatsApp"
         className="pj-chat-avatar-btn"
       >
         {/* Replace FOOTER_CONFIG.agentImageSrc with "/assets/agent.png" when ready */}
@@ -41,7 +52,7 @@ export function WhatsAppWidget() {
           alt="Chat assistant"
           className="pj-chat-avatar-img"
         />
-      </button>
+      </a>
     </div>
   );
 }
